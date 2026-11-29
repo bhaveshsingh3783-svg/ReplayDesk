@@ -2,9 +2,11 @@
 
 ReplayDesk helps a team decide whether a retail support agent is safe to release. It checks what the store accepted against what a task required. It also stress-tests a refund agent that can pay twice after a lost confirmation.
 
+[Open the live demo](https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html) · [Watch the walkthrough](evidence/ReplayDesk-Walkthrough.mp4) · [Inspect the passing CI run](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/46257456724)
+
 ## Try it in one minute
 
-Open `START-HERE.html` directly in a browser. No installation, account or API key is needed. Choose **Inspect the exchange**. In this published GPT-4o mini trial, the task specified a full-size keyboard without backlighting. The simulated store accepted an 80% keyboard with RGB lighting. The thermostat on the same exchange was correct. ReplayDesk blocks the release and displays both records.
+Open the live demo above, or download `START-HERE.html` and open it in your browser. No installation, account or API key is needed. Choose **Inspect the exchange**. In this published GPT-4o mini trial, the task specified a full-size keyboard without backlighting. The simulated store accepted an 80% keyboard with RGB lighting. The thermostat on the same exchange was correct. ReplayDesk blocks the release and displays both records.
 
 Choose **Audit the 10 published trials** to see every trial from a separate run. Select individual trials to inspect expected and observed changes. Choose **Import your own run** to review a tau2 retail results file on your computer. The included `evidence/sample-retail-run.json` works with that control. **Download decision report** saves the decision and supporting records.
 
@@ -83,7 +85,7 @@ python diagnostics.py
 
 The retry command intentionally exits **1**. Fixed exits **0** on fixture success. Missing model credentials in live mode yield **2**. A failing candidate blocks. A missing or unsuccessful reference holds the comparison unless the candidate already has a proven violation. Using `--mode model --repeats 5` runs twenty pairs and can incur charges.
 
-The included GitHub Actions workflow tests the repository and uploads the gate report even on failure. Only a passing gate reaches the job that builds the image, starts an ephemeral staging container, checks its commit through `/version` and runs a blocked and a corrected fixture through its HTTP interface. Manual dispatch can select the intentionally faulty release. Select live mode and use the repository secret for model evidence. For persistent Infriqa promotion, use a reviewed passing commit and the provider's deployment approval flow. GitHub-hosted CI and Infriqa deployment were not executed in the local trial.
+The included GitHub Actions workflow tests the repository and uploads the gate report even on failure. Only a passing gate reaches the job that builds the image, starts an ephemeral staging container, checks its commit through `/version` and runs a blocked and a corrected fixture through its HTTP interface. Manual dispatch can select the intentionally faulty release. Select live mode and use the repository secret for model evidence. For persistent Infriqa promotion, use a reviewed passing commit and the provider's deployment approval flow. Hosted CI completed both jobs. The staging receipt records the original order totals and the checks after a container restart. Persistent Infriqa deployment is pending.
 
 **Operational diagnostics.** GET `/api/metrics` returns queue state, oldest queued time and verdict counts. GET `/health` checks the database, and `/version` exposes the build identifier. Each report carries attempt history, timestamps, model calls, tokens and side latency. If jobs queue up, inspect the oldest run and check the worker lease; a hard interruption can require four minutes before recovery. Review HOLD reports before promotion. A synthetic outage holds without charging the provider.
 
@@ -96,7 +98,7 @@ The included GitHub Actions workflow tests the repository and uploads the gate r
 3. Build the Dockerfile, approve deployment and check the public /health and /version. Run `python verify-deployment.py https://YOUR-HOST --output infriqa-receipt.json` against your service. It sends two fixture jobs, repeats each idempotency key and saves the observed release decisions and queue metrics. Run a fresh judge comparison, restart once and reopen its permalink. Keep the previous passing image digest for rollback. Once restored, rerun eligible and delayed controls.
 4. Capture the actual Infriqa topology, public URL, CI failure and recovery, deployment identifier, and measured live before/after evidence. Record the final Design → Build → Operate video on the deployed instance. Submit the repository, diagrams, evidence, video and URL on Unstop.
 
-**Judge's boundary for this build:** deterministic checks, local web handlers and captured evidence have been exercised. The live adapter has a mocked protocol test. Public availability, provider billing, real-model quality, the hosted workflow and multi-instance deployment require independent verification.
+**Judge's boundary for this build:** the browser demo is publicly accessible and the hosted container passed HTTP and restart checks. The model adapter has a mocked protocol test. Persistent Infriqa operation, provider billing and a fresh credentialed model trial remain unverified.
 
 ## Design references
 
