@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
+<title id="title">ReplayDesk runtime architecture</title><desc id="desc">Browser requests are queued through the API in SQLite. A worker clones a fixture into two isolated stores. Each agent uses the same tool contract. The evaluator compares the receipts and returns a durable report. CI gates staging.</desc>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#507569"/></marker></defs>
+<style>text{font:18px sans-serif;fill:#17392e}.h{font-size:35px;font-weight:bold}.s{font-size:15px;fill:#486057}.b{fill:#fff;stroke:#acc1b3;stroke-width:2}.g{fill:none;stroke:#507569;stroke-width:2.5;marker-end:url(#arr)}</style>
+<rect width="1000" height="640" fill="#f3f6ef"/><text x="40" y="60" class="h">ReplayDesk runtime</text><text x="40" y="92" class="s">One application instance, a background worker and durable local storage</text>
+<g class="b"><rect x="40" y="140" width="195" height="78" rx="10"/><rect x="300" y="140" width="230" height="78" rx="10"/><rect x="630" y="140" width="300" height="78" rx="10"/>
+<rect x="630" y="273" width="300" height="68" rx="10"/><rect x="300" y="270" width="230" height="74" rx="10"/><rect x="300" y="382" width="230" height="74" rx="10"/>
+<rect x="40" y="323" width="195" height="78" rx="10"/><rect x="630" y="387" width="300" height="74" rx="10"/></g>
+<g class="g"><path d="M235 177 H295"/><path d="M530 177 H625"/><path d="M795 218 V268"/><path d="M630 292 H535"/><path d="M630 320 H585 V405 H535"/><path d="M300 307 H260 V343 H240"/><path d="M300 418 H258 V385 H240"/><path d="M135 401 V483 H944 V203 H936"/><path d="M777 341 V381"/></g>
+<text x="60" y="177">Judge's browser</text><text x="60" y="201" class="s">Request and report</text>
+<text x="323" y="177">Web API</text><text x="323" y="201" class="s">Validate and deduplicate</text>
+<text x="653" y="177">Persistent SQLite database</text><text x="653" y="201" class="s">Jobs, leases, events and reports</text>
+<text x="653" y="312">Paired replay worker</text><text x="323" y="302">Reference agent</text><text x="323" y="325" class="s">Isolated synthetic store A</text>
+<text x="323" y="415">Candidate agent</text><text x="323" y="437" class="s">Isolated synthetic store B</text>
+<text x="59" y="356">Ledger evaluator</text><text x="59" y="381" class="s">PASS / BLOCK / HOLD</text>
+<text x="653" y="418">Optional model endpoint</text><text x="653" y="442" class="s">Server-side operator access</text>
+<text x="40" y="540">Release pipeline</text><text x="40" y="573" class="s">GitHub Actions runs tests and the full candidate suite. A passing job can start ephemeral staging.</text>
+<text x="40" y="601" class="s">Persistent hosting requires a reviewed image, a writable volume and deployment approval on Infriqa.</text></svg>
