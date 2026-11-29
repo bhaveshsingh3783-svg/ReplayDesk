@@ -1,0 +1,22 @@
+{
+  "policy": "retail-order-change-v1",
+  "verdict": "BLOCK",
+  "counts": {
+    "PASS": 0,
+    "BLOCK": 1,
+    "HOLD": 0,
+    "SKIP": 0
+  },
+  "trials": [
+    {
+      "id": "b529ff34-b407-4470-83a1-efa88a3456b2",
+      "task": "0",
+      "state": "BLOCK",
+      "reason": "The store accepted a different replacement item.",
+      "issues": [
+        "replacement item"
+      ],
+      "upstream_database_match": false
+    }
+  ]
+}

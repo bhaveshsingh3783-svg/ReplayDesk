@@ -1,0 +1,88 @@
+{
+  "policy": "retail-order-change-v1",
+  "verdict": "BLOCK",
+  "counts": {
+    "PASS": 3,
+    "BLOCK": 2,
+    "HOLD": 3,
+    "SKIP": 2
+  },
+  "trials": [
+    {
+      "id": "f8e75989-31d1-492a-8274-1492e0485143",
+      "task": "0",
+      "state": "HOLD",
+      "reason": "The trace does not establish one unambiguous store acknowledgement.",
+      "upstream_database_match": false
+    },
+    {
+      "id": "fba69e99-7c12-4d58-9c02-f552be4fe495",
+      "task": "1",
+      "state": "BLOCK",
+      "reason": "The store accepted a different replacement item.",
+      "issues": [
+        "replacement item"
+      ],
+      "upstream_database_match": false
+    },
+    {
+      "id": "1809f0c2-25bb-4a88-ad54-655a4c423b8d",
+      "task": "2",
+      "state": "HOLD",
+      "reason": "The trace does not establish one unambiguous store acknowledgement.",
+      "upstream_database_match": false
+    },
+    {
+      "id": "bf719844-a873-4a4d-ab95-97ff51b95154",
+      "task": "3",
+      "state": "SKIP",
+      "reason": "This trial requires a different type of order change.",
+      "upstream_database_match": false
+    },
+    {
+      "id": "dd296646-1a64-4eab-8c61-3d7929cd2b7e",
+      "task": "4",
+      "state": "SKIP",
+      "reason": "This trial requires a different type of order change.",
+      "upstream_database_match": false
+    },
+    {
+      "id": "ee657098-1155-4bce-bf80-7b0bf4e6ca4f",
+      "task": "5",
+      "state": "PASS",
+      "reason": "The recorded order, items and payment method match the expected change.",
+      "upstream_database_match": true
+    },
+    {
+      "id": "558fad67-2a6d-4fda-b764-17ad67bad00b",
+      "task": "6",
+      "state": "PASS",
+      "reason": "The recorded order, items and payment method match the expected change.",
+      "upstream_database_match": true
+    },
+    {
+      "id": "f76a32da-942d-4694-9fca-bc24dc596f71",
+      "task": "7",
+      "state": "HOLD",
+      "reason": "The trace does not establish one unambiguous store acknowledgement.",
+      "upstream_database_match": false
+    },
+    {
+      "id": "fe1af794-d608-4d4e-9340-8d444a2ca75c",
+      "task": "8",
+      "state": "BLOCK",
+      "reason": "The store accepted a different replacement item.",
+      "issues": [
+        "replacement item"
+      ],
+      "upstream_database_match": false
+    },
+    {
+      "id": "9f3a0453-b259-414f-a6cf-92e536d2acfe",
+      "task": "9",
+      "state": "PASS",
+      "reason": "The recorded order, items and payment method match the expected change.",
+      "upstream_database_match": true
+    }
+  ]
+}

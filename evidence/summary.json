@@ -1,0 +1,21 @@
+{
+  "fixture_comparisons": {
+    "retry": {
+      "PASS": 10,
+      "BLOCK": 10,
+      "HOLD": 0
+    },
+    "policy": {
+      "PASS": 15,
+      "BLOCK": 5,
+      "HOLD": 0
+    },
+    "fixed": {
+      "PASS": 20,
+      "BLOCK": 0,
+      "HOLD": 0
+    }
+  },
+  "provider_calls": 0,
+  "benchmark_scope": "Local SQLite queue selection; 12000 completed and 20 queued rows, 60 alternating measurements per strategy."
+}

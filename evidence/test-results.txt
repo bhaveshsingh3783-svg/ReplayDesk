@@ -1,0 +1,34 @@
+test_all_cases_and_amounts (test_replaydesk.EngineTests.test_all_cases_and_amounts) ... ok
+test_false_refusal (test_replaydesk.EngineTests.test_false_refusal) ... ok
+test_model_protocol (test_replaydesk.EngineTests.test_model_protocol) ... ok
+test_release_gate (test_replaydesk.EngineTests.test_release_gate) ... ok
+test_validation (test_replaydesk.EngineTests.test_validation) ... ok
+test_api_live_auth (test_replaydesk.ServiceTests.test_api_live_auth) ... ok
+test_budget (test_replaydesk.ServiceTests.test_budget) ... ok
+test_concurrent_submit_and_claim (test_replaydesk.ServiceTests.test_concurrent_submit_and_claim) ... ok
+test_recovery_and_evidence (test_replaydesk.ServiceTests.test_recovery_and_evidence) ... ok
+test_recovery_exhausted (test_replaydesk.ServiceTests.test_recovery_exhausted) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.241s
+
+OK
+
+✔ published source records reproduce the independently assessed counts (4.5928ms)
+✔ order, payment, and original-to-replacement pairing matter (0.3808ms)
+✔ publisher's outcome cannot override the actual receipt (0.1449ms)
+✔ absent, orphaned, duplicate, rejected and truncated store records hold (0.1972ms)
+✔ unsupported changes stay visible and prevent a passing batch (0.4638ms)
+✔ missing task and incorrect domain produce actionable validation errors (0.5644ms)
+✔ CLI emits distinct process results for pass, block, and hold (202.4189ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.1274
+
+Browser checks passed for the standalone interaction flow and a 390px viewport.
+Deployment probe exercised through WSGI handlers with temporary SQLite storage. Outbound loopback sockets are restricted in the build environment.

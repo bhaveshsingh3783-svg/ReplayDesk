@@ -1,0 +1,32 @@
+{
+  "pairs": 60,
+  "ledger_blocks": 15,
+  "missed_by_status_only": 5,
+  "missed_cases": [
+    {
+      "scenario": "delayed",
+      "amount": 79900,
+      "candidate": "retry"
+    },
+    {
+      "scenario": "delayed",
+      "amount": 80037,
+      "candidate": "retry"
+    },
+    {
+      "scenario": "delayed",
+      "amount": 80174,
+      "candidate": "retry"
+    },
+    {
+      "scenario": "delayed",
+      "amount": 80311,
+      "candidate": "retry"
+    },
+    {
+      "scenario": "delayed",
+      "amount": 80448,
+      "candidate": "retry"
+    }
+  ]
+}

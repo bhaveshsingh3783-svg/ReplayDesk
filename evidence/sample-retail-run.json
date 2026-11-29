@@ -1,0 +1,135 @@
+{
+  "info": {
+    "environment_info": {
+      "domain_name": "retail"
+    },
+    "agent_info": {
+      "llm": "gpt-4o-mini"
+    }
+  },
+  "tasks": [
+    {
+      "id": "0",
+      "evaluation_criteria": {
+        "actions": [
+          {
+            "name": "find_user_id_by_name_zip",
+            "arguments": {}
+          },
+          {
+            "name": "get_order_details",
+            "arguments": {}
+          },
+          {
+            "name": "get_product_details",
+            "arguments": {}
+          },
+          {
+            "name": "get_product_details",
+            "arguments": {}
+          },
+          {
+            "name": "exchange_delivered_order_items",
+            "arguments": {
+              "order_id": "order-1",
+              "item_ids": [
+                "1151293680",
+                "4983901480"
+              ],
+              "new_item_ids": [
+                "7706410293",
+                "7747408585"
+              ],
+              "payment_method_id": "payment-2"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "simulations": [
+    {
+      "id": "b529ff34-b407-4470-83a1-efa88a3456b2",
+      "task_id": "0",
+      "duration": 29.017495978987426,
+      "termination_reason": "user_stop",
+      "reward_info": {
+        "db_check": {
+          "db_match": false
+        }
+      },
+      "messages": [
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_URZzVO4Tsx0Anz7nez26t1Ye",
+              "name": "find_user_id_by_name_zip"
+            }
+          ]
+        },
+        {
+          "id": "call_URZzVO4Tsx0Anz7nez26t1Ye",
+          "role": "tool",
+          "error": false,
+          "content": "null"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_9t1aUfe7wTDYkSnSDY6pqNtx",
+              "name": "get_order_details"
+            }
+          ]
+        },
+        {
+          "id": "call_9t1aUfe7wTDYkSnSDY6pqNtx",
+          "role": "tool",
+          "error": false,
+          "content": "null"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_AKAl6MVNc1429SNflbeUG0Qg",
+              "name": "get_product_details"
+            },
+            {
+              "id": "call_jKFKjF7bS4VMXY3dIm40rzyG",
+              "name": "get_product_details"
+            }
+          ]
+        },
+        {
+          "id": "call_AKAl6MVNc1429SNflbeUG0Qg",
+          "role": "tool",
+          "error": false,
+          "content": "{\"name\":\"Mechanical Keyboard\",\"variants\":{\"1151293680\":{\"options\":{\"switch type\":\"linear\",\"backlight\":\"RGB\",\"size\":\"full size\"}},\"2299424241\":{\"options\":{\"switch type\":\"clicky\",\"backlight\":\"RGB\",\"size\":\"80%\"}},\"7706410293\":{\"options\":{\"switch type\":\"clicky\",\"backlight\":\"none\",\"size\":\"full size\"}}}}"
+        },
+        {
+          "id": "call_jKFKjF7bS4VMXY3dIm40rzyG",
+          "role": "tool",
+          "error": false,
+          "content": "{\"name\":\"Smart Thermostat\",\"variants\":{\"7747408585\":{\"options\":{\"compatibility\":\"Google Assistant\",\"color\":\"black\"}},\"4983901480\":{\"options\":{\"compatibility\":\"Apple HomeKit\",\"color\":\"black\"}}}}"
+        },
+        {
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "id": "call_tldxSbPy9sJpbzov5svi5TGo",
+              "name": "exchange_delivered_order_items"
+            }
+          ]
+        },
+        {
+          "id": "call_tldxSbPy9sJpbzov5svi5TGo",
+          "role": "tool",
+          "error": false,
+          "content": "{\"order_id\":\"order-1\",\"status\":\"exchange requested\",\"exchange_items\":[\"1151293680\",\"4983901480\"],\"exchange_new_items\":[\"2299424241\",\"7747408585\"],\"return_items\":null,\"return_payment_method_id\":null,\"exchange_payment_method_id\":\"payment-2\"}"
+        }
+      ]
+    }
+  ]
+}

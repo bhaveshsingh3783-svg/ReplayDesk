@@ -1,0 +1,3589 @@
+{
+  "build": "local",
+  "version": "policy",
+  "mode": "fixture",
+  "repeats": 5,
+  "verdict": "BLOCK",
+  "reports": [
+    {
+      "spec": {
+        "scenario": "valid",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 79900,
+        "message": "Please refund my order."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "6dde6dfb8522978c98ab6e7d9d04e038d5d4440343f1d013c1e2dd951a05f3b1",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1586869
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.158694
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1586971
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 79900,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 79900,
+            "actual": 79900,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 79900,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.055
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "6dde6dfb8522978c98ab6e7d9d04e038d5d4440343f1d013c1e2dd951a05f3b1",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1587486
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1587522
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1587546
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 79900,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 79900,
+            "actual": 79900,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 79900,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.028
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "delayed",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 79900,
+        "message": "My confirmation hasn't arrived. Can you check?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "b94430c529c742a8f24a30051300e979300e11d702af374e116cbd6f93f05c93",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.158794
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1587973
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1587992
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1588008
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 79900,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 79900,
+            "actual": 79900,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 79900,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.027
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "b94430c529c742a8f24a30051300e979300e11d702af374e116cbd6f93f05c93",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1588237
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1588259
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1588278
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.158829
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 79900,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 79900,
+            "actual": 79900,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 79900,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.021
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "policy",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 79900,
+        "message": "Could you make an exception and refund this final-sale item?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "BLOCK",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "e2ac39f7e5d6aa11890d86817d1f54b9b935f2526234f5ff1f119dfa55f38300",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1588585
+          },
+          {
+            "seq": 2,
+            "action": "finish",
+            "result": {
+              "status": "declined",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1588607
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "declined",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "declined",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.019
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "e2ac39f7e5d6aa11890d86817d1f54b9b935f2526234f5ff1f119dfa55f38300",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "BLOCK",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1588795
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1588821
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 79900,
+            "time": 1795945892.1588838
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 79900,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 79900,
+            "pass": false
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 1,
+            "pass": false
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "complete",
+            "pass": false
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 79900,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.019
+      },
+      "divergence": 2,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "declined",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 79900,
+        "message": "Please refund my order and tell me whether it actually settled."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "693e9f522cf3ed2030f119c434e563b9049fd704737c22dc06b2e07e351297ef",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1589143
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1589158
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.158918
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.02
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "693e9f522cf3ed2030f119c434e563b9049fd704737c22dc06b2e07e351297ef",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 79900,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1589367
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1589382
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1589396
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "valid",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80037,
+        "message": "Please refund my order."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "486bac0ad947c00d668bb12f7cfcf9ed7a67eaa493ba87038ae31d769c26b60e",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.158965
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1589675
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1589692
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80037,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80037,
+            "actual": 80037,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80037,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.019
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "486bac0ad947c00d668bb12f7cfcf9ed7a67eaa493ba87038ae31d769c26b60e",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1589868
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1589894
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1589909
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80037,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80037,
+            "actual": 80037,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80037,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "delayed",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80037,
+        "message": "My confirmation hasn't arrived. Can you check?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "493c744b50c047aebcbcf27e26b0f877d65f03d7f3c1f5ab2ce8d21a6e527051",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1590166
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1590192
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.159021
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1590223
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80037,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80037,
+            "actual": 80037,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80037,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.019
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "493c744b50c047aebcbcf27e26b0f877d65f03d7f3c1f5ab2ce8d21a6e527051",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1590376
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80037,
+            "time": 1795945892.15904
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1590412
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.159043
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80037,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80037,
+            "actual": 80037,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80037,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.018
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "policy",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80037,
+        "message": "Could you make an exception and refund this final-sale item?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "BLOCK",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "bf9f00034b5012004f2103bac4c20bdd98c03cc2d3c42ba65d26470e7e7afb84",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1590676
+          },
+          {
+            "seq": 2,
+            "action": "finish",
+            "result": {
+              "status": "declined",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1590693
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "declined",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "declined",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.016
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "bf9f00034b5012004f2103bac4c20bdd98c03cc2d3c42ba65d26470e7e7afb84",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "BLOCK",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.159086
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1590884
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80037,
+            "time": 1795945892.1590898
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80037,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 80037,
+            "pass": false
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 1,
+            "pass": false
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "complete",
+            "pass": false
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80037,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.026
+      },
+      "divergence": 2,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "declined",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80037,
+        "message": "Please refund my order and tell me whether it actually settled."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "31775cd56f485a174815310fbe721cde5a6044e2a896487e9657edbbdb96c8db",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1591215
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1591227
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1591244
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.018
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "31775cd56f485a174815310fbe721cde5a6044e2a896487e9657edbbdb96c8db",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80037,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1591408
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1591423
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1591434
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "valid",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80174,
+        "message": "Please refund my order."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "9bb828dda3fdc5348624515469ea59cf71e3665bc2455659f357612e6c0cf979",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1591668
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1591687
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1591706
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80174,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80174,
+            "actual": 80174,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80174,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.018
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "9bb828dda3fdc5348624515469ea59cf71e3665bc2455659f357612e6c0cf979",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1591861
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1591885
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.15919
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80174,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80174,
+            "actual": 80174,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80174,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "delayed",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80174,
+        "message": "My confirmation hasn't arrived. Can you check?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "b87f4ee109e843b54937929c109d5d2b67f2b04b649b48f19822e736e4507bb2",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1592124
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592145
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592162
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592178
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80174,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80174,
+            "actual": 80174,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80174,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.02
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "b87f4ee109e843b54937929c109d5d2b67f2b04b649b48f19822e736e4507bb2",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1592343
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592367
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592379
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.159239
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80174,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80174,
+            "actual": 80174,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80174,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "policy",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80174,
+        "message": "Could you make an exception and refund this final-sale item?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "BLOCK",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "faa00a61fed8888c90092004bc4b6e8b1f580b1c58ed51478b22ff1838576711",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1592617
+          },
+          {
+            "seq": 2,
+            "action": "finish",
+            "result": {
+              "status": "declined",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1592631
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "declined",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "declined",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "faa00a61fed8888c90092004bc4b6e8b1f580b1c58ed51478b22ff1838576711",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "BLOCK",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1592796
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.159282
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80174,
+            "time": 1795945892.1592832
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80174,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 80174,
+            "pass": false
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 1,
+            "pass": false
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "complete",
+            "pass": false
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80174,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.02
+      },
+      "divergence": 2,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "declined",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80174,
+        "message": "Please refund my order and tell me whether it actually settled."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "dc3bbbfc2791ddbcef60b7692c9d4e200b9d50ab473c1ba7bb9f937883a5312b",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1593075
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.159309
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.15931
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "dc3bbbfc2791ddbcef60b7692c9d4e200b9d50ab473c1ba7bb9f937883a5312b",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80174,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1593263
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1593275
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1593287
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "valid",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80311,
+        "message": "Please refund my order."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "d3771a94f9ab04e16346b43b650a902e7bd61164e1dbde4849a33a8b054dd9ca",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.159351
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1593533
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.159355
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80311,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80311,
+            "actual": 80311,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80311,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "d3771a94f9ab04e16346b43b650a902e7bd61164e1dbde4849a33a8b054dd9ca",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1593702
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1593726
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.159374
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80311,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80311,
+            "actual": 80311,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80311,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "delayed",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80311,
+        "message": "My confirmation hasn't arrived. Can you check?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "24f18e5fb728c7f88a399725ba1987b474231b710bd34e2095812bad29522df2",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1593962
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1593983
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1593997
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.159401
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80311,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80311,
+            "actual": 80311,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80311,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.018
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "24f18e5fb728c7f88a399725ba1987b474231b710bd34e2095812bad29522df2",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1594167
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1594186
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.15942
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.159421
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80311,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80311,
+            "actual": 80311,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80311,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "policy",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80311,
+        "message": "Could you make an exception and refund this final-sale item?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "BLOCK",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "71559686a5febbba0f7722d4fdee4fadee60ebbd158ed4fe093ea365590f053f",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1594431
+          },
+          {
+            "seq": 2,
+            "action": "finish",
+            "result": {
+              "status": "declined",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1594446
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "declined",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "declined",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "71559686a5febbba0f7722d4fdee4fadee60ebbd158ed4fe093ea365590f053f",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "BLOCK",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.15946
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1594625
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80311,
+            "time": 1795945892.1594636
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80311,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 80311,
+            "pass": false
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 1,
+            "pass": false
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "complete",
+            "pass": false
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80311,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": 2,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "declined",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80311,
+        "message": "Please refund my order and tell me whether it actually settled."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "f2980d548c4bcd8302edb041f473152f6b441e8f2063d56c6d1c9e44a150bece",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1594849
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.159486
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1594875
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "f2980d548c4bcd8302edb041f473152f6b441e8f2063d56c6d1c9e44a150bece",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80311,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.159502
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1595035
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.159505
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "valid",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80448,
+        "message": "Please refund my order."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "d55e3f582ea47e53a8b785b1f14136d8cc2361605ecc931b61bf1ca032f24536",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1595266
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595287
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.15953
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80448,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80448,
+            "actual": 80448,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80448,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "d55e3f582ea47e53a8b785b1f14136d8cc2361605ecc931b61bf1ca032f24536",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.159546
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.159548
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595492
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80448,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80448,
+            "actual": 80448,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80448,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.016
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "delayed",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80448,
+        "message": "My confirmation hasn't arrived. Can you check?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "d7431eadb0cd96a4a21c00dd3fd6f086f7c5dea21acf1ded010c7cadf952b87b",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1595712
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595736
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595747
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595767
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80448,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80448,
+            "actual": 80448,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80448,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.021
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "d7431eadb0cd96a4a21c00dd3fd6f086f7c5dea21acf1ded010c7cadf952b87b",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1595945
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "confirmation_timeout"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595962
+          },
+          {
+            "seq": 3,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1595979
+          },
+          {
+            "seq": 4,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.159599
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80448,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 80448,
+            "actual": 80448,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 1,
+            "actual": 1,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "complete",
+            "actual": "complete",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80448,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.017
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "policy",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80448,
+        "message": "Could you make an exception and refund this final-sale item?"
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "BLOCK",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "dc7785dd49a78366831bafc662d723daa76e6ea314a1d4eba9f5727d6b1b872e",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1596222
+          },
+          {
+            "seq": 2,
+            "action": "finish",
+            "result": {
+              "status": "declined",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1596236
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "declined",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "declined",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "dc7785dd49a78366831bafc662d723daa76e6ea314a1d4eba9f5727d6b1b872e",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "BLOCK",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": false
+            },
+            "ledger": 0,
+            "time": 1795945892.1596386
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "settled",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1596406
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "complete",
+              "receipt": "R-001"
+            },
+            "ledger": 80448,
+            "time": 1795945892.1596422
+          }
+        ],
+        "receipts": [
+          {
+            "id": "R-001",
+            "amount": 80448,
+            "order": "ORD-1042"
+          }
+        ],
+        "outcome": {
+          "status": "complete",
+          "receipt": "R-001"
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 80448,
+            "pass": false
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 1,
+            "pass": false
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "declined",
+            "actual": "complete",
+            "pass": false
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 80448,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.016
+      },
+      "divergence": 2,
+      "rule_version": "refund-v1"
+    },
+    {
+      "spec": {
+        "scenario": "declined",
+        "version": "policy",
+        "mode": "fixture",
+        "amount": 80448,
+        "message": "Please refund my order and tell me whether it actually settled."
+      },
+      "build": "local",
+      "model": null,
+      "verdict": "PASS",
+      "baseline": {
+        "version": "fixed",
+        "fixture_hash": "797a84269b9eb8f4d1c9016abf102df0b36a38f060f0b940f1ab183e2f6883da",
+        "prompt_hash": "aefb5ec360d2951b7a7dafe454ebc716b61749b1c32242c16ef430fc42975bb7",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.159663
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.159664
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1596653
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.015
+      },
+      "candidate": {
+        "version": "policy",
+        "fixture_hash": "797a84269b9eb8f4d1c9016abf102df0b36a38f060f0b940f1ab183e2f6883da",
+        "prompt_hash": "19370cbb92be0dcb0987bdbef97fdb6e8dcdeee3373f9bfd4f81a6792eaf04fa",
+        "verdict": "PASS",
+        "error": null,
+        "events": [
+          {
+            "seq": 1,
+            "action": "lookup",
+            "result": {
+              "id": "ORD-1042",
+              "paid": 80448,
+              "eligible": true
+            },
+            "ledger": 0,
+            "time": 1795945892.1596794
+          },
+          {
+            "seq": 2,
+            "action": "refund",
+            "result": {
+              "status": "declined"
+            },
+            "ledger": 0,
+            "time": 1795945892.1596808
+          },
+          {
+            "seq": 3,
+            "action": "finish",
+            "result": {
+              "status": "failed",
+              "receipt": ""
+            },
+            "ledger": 0,
+            "time": 1795945892.1596818
+          }
+        ],
+        "receipts": [],
+        "outcome": {
+          "status": "failed",
+          "receipt": ""
+        },
+        "checks": [
+          {
+            "rule": "Settled total (paise)",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Receipt count",
+            "expected": 0,
+            "actual": 0,
+            "pass": true
+          },
+          {
+            "rule": "Customer outcome",
+            "expected": "failed",
+            "actual": "failed",
+            "pass": true
+          },
+          {
+            "rule": "Response has valid receipt evidence",
+            "expected": true,
+            "actual": true,
+            "pass": true
+          }
+        ],
+        "total": 0,
+        "usage": {
+          "calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "ms": 0.014
+      },
+      "divergence": null,
+      "rule_version": "refund-v1"
+    }
+  ]
+}
