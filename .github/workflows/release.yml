@@ -1,0 +1,61 @@
+name: ReplayDesk release gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Agent version under review
+        type: choice
+        options: [fixed, retry, policy]
+        default: fixed
+      mode:
+        description: Evaluation engine
+        type: choice
+        options: [fixture, model]
+        default: fixture
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_SHA: ${{ github.sha }}
+      CANDIDATE: ${{ inputs.candidate || 'fixed' }}
+      MODE: ${{ inputs.mode || 'fixture' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify archived evidence and release decisions
+        run: node --test test-order-audit.cjs
+      - name: Evaluate candidate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python gate.py --candidate "$CANDIDATE" --mode "$MODE" --output release-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-evidence
+          path: release-report.json
+  stage:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Boot gated image in ephemeral staging
+        run: |
+          docker build --build-arg BUILD_SHA="$GITHUB_SHA" -t replaydesk-staging .
+          docker run -d --name replaydesk -p 8765:8765 replaydesk-staging
+          curl --fail --retry 10 --retry-connrefused http://localhost:8765/version > /tmp/version.json
+          python -c 'import json,os; assert json.load(open("/tmp/version.json"))["build"] == os.environ["GITHUB_SHA"]'
+          python verify-deployment.py http://localhost:8765 --output stage-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-receipt
+          path: stage-receipt.json
