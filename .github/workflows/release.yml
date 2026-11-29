@@ -51,10 +51,35 @@ jobs:
       - name: Boot gated image in ephemeral staging
         run: |
           docker build --build-arg BUILD_SHA="$GITHUB_SHA" -t replaydesk-staging .
-          docker run -d --name replaydesk -p 8765:8765 replaydesk-staging
-          curl --fail --retry 10 --retry-connrefused http://localhost:8765/version > /tmp/version.json
+          docker run -d --name replaydesk -p 127.0.0.1:8765:8765 replaydesk-staging
+          wait_for_service() {
+            curl --silent --show-error --fail --retry 20 --retry-all-errors --retry-delay 1 \
+              --max-time 3 --retry-max-time 45 --output /tmp/version.json http://127.0.0.1:8765/version
+          }
+          wait_for_service
           python -c 'import json,os; assert json.load(open("/tmp/version.json"))["build"] == os.environ["GITHUB_SHA"]'
-          python verify-deployment.py http://localhost:8765 --output stage-receipt.json
+          python verify-deployment.py http://127.0.0.1:8765 --output stage-receipt.json
+          docker restart --timeout 2 replaydesk
+          wait_for_service
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.request import urlopen
+          path = Path("stage-receipt.json")
+          receipt = json.loads(path.read_text())
+          for run in receipt["runs"]:
+              with urlopen(receipt["service"] + "/runs/" + run["run_id"], timeout=5) as response:
+                  saved = json.load(response)
+              assert saved["state"] == "done"
+              assert saved["report"]["verdict"] == run["verdict"]
+              assert saved["report"]["candidate"]["total"] == run["settled_paise"]
+              run["reopened_after_restart"] = True
+          path.write_text(json.dumps(receipt, indent=2) + "\n")
+          print("Both decisions and their settled totals survived a container restart.")
+          PY
+      - name: Show staging logs on failure
+        if: failure()
+        run: docker logs replaydesk
       - uses: actions/upload-artifact@v4
         with:
           name: staging-receipt
