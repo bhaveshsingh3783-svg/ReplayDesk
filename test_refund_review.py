@@ -14,6 +14,21 @@ from urllib.error import HTTPError
 
 
 class ClientTests(unittest.TestCase):
+    def test_compact_export_stays_within_upload_limit(self):
+        data = evidence()
+        data["events"] = [dict(data["events"][0], event_id=str(index).zfill(20),
+                               operation_id="o" * 55, receipt_id="r" * 15)
+                          for index in range(5000)]
+        compact = json.dumps(data, separators=(",", ":")).encode()
+        self.assertLess(len(compact), 1048576)
+        self.assertGreater(len(json.dumps(data).encode()), 1048576)
+        review.normalize(data)
+        with patch("replaydesk_client.build_opener") as factory:
+            factory.return_value.open.return_value.__enter__.return_value = io.StringIO('{}')
+            ReplayDesk("https://example.test").submit(data)
+            request = factory.return_value.open.call_args.args[0]
+            self.assertEqual(request.data, compact)
+
     def test_remote_credentials_require_https_and_redirects_are_refused(self):
         for url in ("http://remote.example", "https:///missing", "https://user:password@host", "https://host/?token=x"):
             with self.assertRaises(ValueError):
