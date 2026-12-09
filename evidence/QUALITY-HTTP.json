@@ -1,0 +1,199 @@
+{
+  "recorded_at": "2026-12-09T09:07:54.472808+00:00",
+  "service": "http://127.0.0.1:64900",
+  "build": "quality-review-local",
+  "runs": [
+    {
+      "candidate": "retry",
+      "run_id": "1099549d7a9f40e2b6e15d31551e8ebe",
+      "verdict": "BLOCK",
+      "settled_paise": 159800,
+      "attempt": 1,
+      "elapsed_seconds": 0.14,
+      "reopened_after_process_restart": true
+    },
+    {
+      "candidate": "fixed",
+      "run_id": "b4669fcf62c94b2c9e33d46d7e1088a6",
+      "verdict": "PASS",
+      "settled_paise": 79900,
+      "attempt": 1,
+      "elapsed_seconds": 0.078,
+      "reopened_after_process_restart": true
+    }
+  ],
+  "metrics_after": {
+    "states": {
+      "done": 2
+    },
+    "verdicts": {
+      "BLOCK": 1,
+      "PASS": 1
+    },
+    "oldest_queue_seconds": 0
+  },
+  "imported_ledger": {
+    "review": {
+      "id": "f51207d6064359324c25d321881d9f5c5cd19980fa9e033d15de83f3c0e770a0",
+      "project": "integration-store",
+      "run_id": "sample-adapter-retry",
+      "report": {
+        "policy": "refund-ledger-v1",
+        "verdict": "BLOCK",
+        "currency": "INR",
+        "findings": [
+          {
+            "event_id": "e2",
+            "position": 2,
+            "order_id": "order",
+            "severity": "BLOCK",
+            "rule": "duplicate-operation",
+            "explanation": "One logical refund operation produced distinct settlement receipts. Reuse a stable provider idempotency key across retries."
+          },
+          {
+            "event_id": "e2",
+            "position": 2,
+            "order_id": "order",
+            "severity": "BLOCK",
+            "rule": "refund-limit",
+            "explanation": "Confirmed settlements exceed the authorized cumulative refund limit. Enforce the remaining limit before settlement."
+          }
+        ],
+        "settled_minor": 1200,
+        "excess_minor": 200,
+        "orders": [
+          {
+            "order_id": "order",
+            "limit_minor": 1000,
+            "eligible": true,
+            "settled_minor": 1200
+          }
+        ],
+        "events": [
+          {
+            "event_id": "e1",
+            "order_id": "order",
+            "operation_id": "op1",
+            "receipt_id": "r1",
+            "status": "succeeded",
+            "amount_minor": 600
+          },
+          {
+            "event_id": "e2",
+            "order_id": "order",
+            "operation_id": "op1",
+            "receipt_id": "r2",
+            "status": "succeeded",
+            "amount_minor": 600
+          }
+        ],
+        "coverage": "Declared orders and supplied receipts only. PASS establishes these ledger invariants."
+      }
+    },
+    "sandbox": {
+      "mode": "Sandbox policy replay",
+      "changes": [
+        {
+          "event_id": "e2",
+          "reason": "Stable operation key suppressed a second settlement.",
+          "amount_minor": 600
+        }
+      ],
+      "result": {
+        "policy": "refund-ledger-v1",
+        "verdict": "PASS",
+        "currency": "INR",
+        "findings": [],
+        "settled_minor": 600,
+        "excess_minor": 0,
+        "orders": [
+          {
+            "eligible": true,
+            "limit_minor": 1000,
+            "order_id": "order",
+            "settled_minor": 600
+          }
+        ],
+        "events": [
+          {
+            "amount_minor": 600,
+            "event_id": "e1",
+            "operation_id": "op1",
+            "order_id": "order",
+            "receipt_id": "r1",
+            "status": "succeeded"
+          },
+          {
+            "amount_minor": 600,
+            "event_id": "e2",
+            "operation_id": "op1",
+            "order_id": "order",
+            "receipt_id": null,
+            "status": "blocked"
+          }
+        ],
+        "coverage": "Declared orders and supplied receipts only. PASS establishes these ledger invariants."
+      },
+      "boundary": "Re-evaluates recorded settlements under adapter guards. External systems and the agent are never executed. Historical money movement remains unchanged."
+    },
+    "survived_restart": true
+  },
+  "capacity": {
+    "events_per_export": 5000,
+    "findings_per_report": 14999,
+    "request_bytes": 652989,
+    "http_latency_ms": [
+      424.152,
+      447.014,
+      704.092,
+      599.255,
+      651.036
+    ],
+    "median_ms": 599.255,
+    "scope": "Five sequential local imports at maximum event count. Synthetic worst-case findings. No production throughput claim."
+  },
+  "security": [
+    {
+      "check": "wrong content type",
+      "status": 415
+    },
+    {
+      "check": "malformed JSON",
+      "status": 400
+    },
+    {
+      "check": "oversized payload",
+      "status": 413
+    },
+    {
+      "check": "live mode requires credentials",
+      "status": 403
+    },
+    {
+      "check": "invalid request key",
+      "status": 400
+    },
+    {
+      "check": "missing resource",
+      "status": 404
+    }
+  ],
+  "asset_sha256": {
+    "app.js": "4ba31b42a280d464c632a264b60c2a8875815c982a37df034f3b3f176bb386b7",
+    "style.css": "6ce097e2376d3bc2c2c6f2c3d8826bb82295e3126dbf52f100aa35b139d41d4c",
+    "order-audit.js": "6bfd397ff218c0e5fbc6e10c476a85cf3c5d125654db67d1f4c439ef5b48aed6",
+    "published-cases.js": "a9f1a7f576a379ce72294e1b7a3382777508dd2327c44f2aae71740e72600d23",
+    "case-desk.js": "6b023c0b2f8c4ae2f1dfafa23165014a579fb3efe60c9f0504282307a5c31172",
+    "workspace.js": "0a8c687322701294b1473ddd0f9c99423b548bd2765454d6d44870ccbd686ee3",
+    "workspace.css": "6c5b190c3fca8fc639b1454cd6d35d1c7b782145d7c775fde1cd19a00a6b4716"
+  },
+  "concurrent_retries": {
+    "requests": 16,
+    "unique_jobs": 1,
+    "median_ms": 26.752,
+    "max_ms": 188.964
+  },
+  "scope": "Local HTTP process with temporary SQLite database. Fixture mode. No model calls.",
+  "server": "waitress 3.0.2",
+  "python": "3.14.2"
+}
