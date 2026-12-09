@@ -33,7 +33,20 @@ jobs:
         with:
           node-version: '22'
       - name: Verify archived evidence and release decisions
-        run: node --test test-order-audit.cjs
+        run: node --test test-*.cjs
+      - name: Verify production HTTP behavior and restart persistence
+        run: |
+          python -m pip install waitress==3.0.2
+          python verify-quality.py
+      - name: Verify the refund workspace in a real browser
+        run: CHROME_PATH="$(command -v google-chrome)" node verify-workspace.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-http-evidence
+          path: |
+            evidence/QUALITY-HTTP.json
+            evidence/PRODUCT-BROWSER.json
+            evidence/WORKSPACE-*.png
       - name: Evaluate candidate
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
