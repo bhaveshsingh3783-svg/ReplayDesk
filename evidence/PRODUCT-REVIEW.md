@@ -1,0 +1,57 @@
+# Refund workspace verification
+
+Recorded December 9, 2026. This follows the baseline in QUALITY-BASELINE.json and the earlier reliability review in QUALITY-REVIEW.md. The product changes add user-supplied refund evidence to the existing retail auditor and simulated fault lab.
+
+## What changed
+
+| Area | Verified starting condition | Implemented result and evidence |
+|---|---|---|
+| Real input | Retail benchmark importer and predefined refund scenarios | Validated refund-ledger contract, file import, authenticated API and Python client. PRODUCT-CLI.json and QUALITY-HTTP.json record executed reviews. |
+| Investigation | Existing simulated receipt comparisons | Human-readable currency, event findings, receipt timeline, preserved original decision and sandbox guard comparison. PRODUCT-BROWSER.json records the actual browser flow. |
+| Persistence | Durable lab queue and reports | Imported reviews persist in SQLite. Concurrent identical uploads produce one review, changed evidence conflicts, and restart retains the report. |
+| Access | Lab operator token and synthetic public reports | Every private review route checks the workspace token. Local fallback validates listener, peer address and Host. Client refuses credential-bearing remote HTTP and redirects. |
+| Operations | Worker-aware health and restart tests | Health also checks the review table. Backup creates an integrity-checked snapshot and is tested through the restored review API. |
+| Capacity | No imported-ledger capacity measurement | Five actual HTTP imports of 5,000 events each, producing 14,999 findings per report. Median local latency 599.255 ms in the recorded run. |
+
+The capacity input was 652,989 bytes. Individual observed latencies were 263.785, 275.746, 198.244, 176.129 and 599.255 ms. This is a bounded local workload measurement. There is no before/after speed claim and no production throughput claim.
+
+## Gates and corrections
+
+Research and alternative comparison favored an explicit receipt contract and deterministic integer checks. PRODUCT-GUIDE.md records the alternatives, provider-idempotency reference and competitive boundaries. Implementation then passed the Python/JavaScript suites, actual HTTP tests and one full real-browser exercise against the backend.
+
+Critical review found three additional weaknesses during this implementation. A repeated observation could reintroduce a receipt suppressed by sandbox policy, so replay now retains the suppressed state. A local-only authorization check needed Host validation, so untrusted Host values now fail. The first backup test exposed an unclosed SQLite connection on Windows, so both connections now close explicitly. Regression tests cover each correction.
+
+PRODUCT-TESTS.txt records 29 passing Python tests and 11 passing JavaScript tests. The latter include 60 browser/server fixture comparisons. QUALITY-HTTP.json records Waitress 3.0.2, real import/client calls, maximum-record imports, response security checks, 16 concurrent retries creating one lab job, and reports surviving a process restart. All data used for these checks is synthetic. No paid model calls occurred.
+
+PRODUCT-BROWSER.json records an executed Edge browser run covering missing and invalid tokens, valid connection, the sample, a real JSON file input, malformed input, readable amounts, timeline, sandbox, downloaded evidence, history and reconnect. Screenshots cover 375, 768 and 1,440 pixels with no page overflow. Later repeated browser runs stalled during navigation to localhost before receiving an HTTP response. The cause remains unverified. A repeatable cross-environment browser run remains an open gate despite the earlier successful run. The updated CI workflow includes that test and still awaits publication and execution.
+
+## Seven critical review rounds
+
+1. Architecture review retained a bounded single-instance service and added an explicit input contract. Production topology and volume alignment remain open.
+2. Reliability and security review added input bounds, authenticated private routes, idempotent persistence, conflict handling, Host validation, safe client transport and tested backup recovery. Full penetration testing and per-user authorization remain outside this release.
+3. UX review executed the import-to-export flow and inspected responsive screenshots. Repeated browser navigation reliability and an independent first-time user's assessment remain open.
+4. Competitive review found that established tools already offer tracing, code evaluation and CI gates. The proposed advantage is the focused refund investigation workflow. User adoption and superior outcomes remain unproven.
+5. Deployment review rechecked Infriqa on December 9. INFRIQA-STATUS.txt shows Not deployed and no endpoint. INFRIQA-STUDIO.txt shows Preview pending, readiness 45 percent and four inferred model environment fields blocking ship. Those fields are optional for the deterministic product. Support resolution remains unverified.
+6. Submission review updated the overview and retained the official final deadline of December 20 at 11:59 PM IST. Eligibility after the separate December 8 milestone, latest public code, persistent deployment and the final cloud walkthrough remain open.
+7. Independent final judging remains incomplete. The earlier independent reviewer found a packaging defect, then stopped at a usage limit. This report is an author assessment supported by executable evidence.
+
+## Provisional scoring under the existing rubric
+
+The earlier report's weighted totals were incorrect by one point. Its category scores yield 52 and 64, which are corrected in that report.
+
+These are local-candidate scores using the same two-point checks as the earlier review. They are subject to external judgment. Publication and submission readiness are separate completion conditions.
+
+| Category | Baseline | Previous review | Current | Implemented evidence and remaining deductions |
+|---|---|---|---|---|
+| Design, 25 percent | 6 | 6 | 8 | Explicit contract, topology, alternatives and maximum-record measurement. Deduct 2 for unverified production topology alignment. |
+| Build, 30 percent | 6 | 8 | 8 | Working import, persistent API, client, gate, sandbox and executed regression tests. Deduct 2 for no credentialed end-to-end live-agent integration. |
+| Operate, 30 percent | 4 | 6 | 6 | Health, failure handling, concurrency, restart and backup recovery. Deduct 2 for no persistent Infriqa service and 2 for absent production latency/cost evidence. |
+| Value and originality, 10 percent | 4 | 4 | 4 | Concrete failure checks and recorded external examples. Deduct 2 each for absent independent user validation, narrow coverage and unproven competitive advantage. |
+| Demo, 5 percent | 6 | 6 | 6 | Existing public flow and walkthrough, new plain-language workspace screenshots and one executed browser workflow. Deduct 2 for the final Infriqa video and 2 for repeatable updated first-time/mobile validation. |
+| Weighted total | 52 | 64 | 69 | The remaining deployment, publication, adoption and repeatability gaps prevent a complete submission. |
+
+## Remaining product limitations
+
+The workspace accepts one normalized currency per export and serves one trusted team per installation. It requires the integrator to reconcile receipts and declare eligibility, limits and completeness. Provider-specific connectors, real refund interception, SSO, roles and automatic retention are pending. The sandbox demonstrates a policy counterfactual. A fresh execution of the actual corrected adapter remains necessary for release confidence.
+
+The Docker CLI is installed, but its local Linux engine was unavailable during this check. The modified image still requires an executed build. GitHub remains on a001b611916c52b1d3b4a0b4b4dda774bf2a2b25 until authenticated publication succeeds. The old public static demo does not contain this workspace. No new cloud subscription was purchased.
