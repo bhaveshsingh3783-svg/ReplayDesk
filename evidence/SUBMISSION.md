@@ -10,7 +10,7 @@ The browser imports tau2 retail traces and compares the expected order, payment 
 
 ## Evidence inventory
 
-- Public repository is https://github.com/bhaveshsingh3783-svg/ReplayDesk. December 9 corrections remain local pending authenticated publication.
+- Public repository is https://github.com/bhaveshsingh3783-svg/ReplayDesk. December 9 source corrections were published on refund-workspace-verified and passed hosted CI.
 - Public browser application is https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html. The existing hosted refund correction and ten-trial batch were exercised on December 9.
 - Architecture is in architecture.svg and the repository README. Infriqa Studio inferred a Python service and SQLite database. Review alignment and persistent storage before production.
 - QUALITY-BASELINE.json, PRODUCT-TESTS.txt, PRODUCT-BROWSER.json, PRODUCT-REVIEW.md and QUALITY-HTTP.json document this review. Existing queue-benchmark.json records a local indexed-query comparison. It is a historical local measurement.
@@ -24,4 +24,4 @@ Explain the refund-agent release problem. Import a refund export, inspect its du
 
 The current official Unstop description lists December 20, 2026 at 11:59 PM IST for final submission and weights Design 25 percent, Build 30 percent, Operate 30 percent, value 10 percent and demo 5 percent. It requires the overview, diagram, working build, deployment URL or recorded deployment demonstration, operational evidence, public repository and walkthrough. The separate organizer email required architecture, Preview and deployment by December 8. Continued eligibility needs organizer confirmation after that milestone. [Official listing](https://unstop.com/hackathons/infriqa-design-build-operate-challenge-infriqa-1829467/amp)
 
-The current Infriqa application shows Not deployed. Current platform Preview success, persistent hosting, latest remote code, final walkthrough and Unstop receipt remain unverified. This file prepares the submission content. Submission has not been completed.
+The current Infriqa application shows Not deployed. Current platform Preview success, persistent Infriqa hosting, final walkthrough and Unstop receipt remain unverified. The reviewed source passed hosted browser and container checks in GitHub run 48270766497. This file prepares the submission content. Submission has not been completed.
