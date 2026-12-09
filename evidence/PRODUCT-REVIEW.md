@@ -13,7 +13,7 @@ Recorded December 9, 2026. This follows the baseline in QUALITY-BASELINE.json an
 | Operations | Worker-aware health and restart tests | Health also checks the review table. Backup creates an integrity-checked snapshot and is tested through the restored review API. |
 | Capacity | No imported-ledger capacity measurement | Five actual HTTP imports of 5,000 events each, producing 14,999 findings per report. Median local latency 599.255 ms in the recorded run. |
 
-The capacity input was 652,989 bytes. Individual observed latencies were 263.785, 275.746, 198.244, 176.129 and 599.255 ms. This is a bounded local workload measurement. There is no before/after speed claim and no production throughput claim.
+The capacity input was 652,989 bytes. Individual observed latencies were 424.152, 447.014, 704.092, 599.255 and 651.036 ms. This is a bounded local workload measurement. There is no before/after speed claim and no production throughput claim.
 
 ## Gates and corrections
 
@@ -61,4 +61,4 @@ The Docker CLI is installed, but its local Linux engine was unavailable during t
 
 GitHub run 48270766497 succeeded for commit 7646e0e9215f5a910cd6435825447c7125dde336. The evaluate job completed in 24 seconds and container staging in 19 seconds. The browser step completed in 11 seconds. The run produced quality-http-evidence, release-evidence and staging-receipt artifacts. The quality artifact includes responsive screenshots generated on the runner. [Executed pipeline](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
 
-The 40 transferred text files were fetched from the remote branch and compared with the local reviewed files. The only initial difference was an added final newline in the historical test log. The local log was normalized to match. The first hosted run reported deprecated Node 20 action runtimes. The workflow was updated to verified v7 action commits with checkout credential persistence disabled. That workflow update receives its own complete verification run before promotion.
+The 40 transferred text files were fetched from the remote branch and compared with the local reviewed files. The only initial difference was an added final newline in the historical test log. The local log was normalized to match. The first hosted run reported deprecated Node 20 action runtimes. The workflow was updated to verified v7 action commits with checkout credential persistence disabled. The updated workflow passed both jobs in run 48272051106 for commit 6ab70a91d7cb1e3385820c1c79825ceff5a075d9. A subsequent exact comparison found all 40 text files equal after line-ending normalization.
