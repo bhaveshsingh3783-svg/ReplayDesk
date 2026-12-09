@@ -98,7 +98,9 @@ Measure cost per review as monthly infrastructure and backup cost divided by suc
 
 ## Backup and recovery
 
-Create a consistent backup while the service runs with `python backup-workspace.py backup-2026-12-09.db`. Choose a new destination each time. It uses SQLite's backup API, checks integrity and refuses to overwrite an existing file. It preserves imported reviews and lab jobs. Keep backups outside the public repository and restrict their filesystem access.
+For a local installation, create a consistent backup while the service runs with `python backup-workspace.py backup-2026-12-09.db`. For a Docker bind mount, run the script on the host with `python backup-workspace.py /secure/backups/replaydesk-2026-12-09.db --source /actual/host/mount/replaydesk.db`, replacing both paths with your deployment's paths. Confirm that the source is the volume used by the running container. A Docker named volume requires mounting that same volume into a backup helper with this script available. The container's `/data/replaydesk.db` path is relative to its own filesystem.
+
+Choose a new destination each time. The script uses SQLite's backup API, checks integrity and refuses to overwrite an existing file. It preserves imported reviews and lab jobs. Keep backups outside the public repository and restrict their filesystem access.
 
 To restore, stop the service and point `REPLAY_DB` at a verified backup or its copy, then restart. Open a known saved review and compare its ID and report to the exported evidence. This avoids replacing a database while SQLite still holds its WAL files. The automated test restores a backup through the same review API and checks its saved run identity.
 
