@@ -163,9 +163,17 @@ def run_side(spec, version):
         checks = evaluate(s)
     except Exception as exc:
         issue = str(exc)[:150] if isinstance(exc, RuntimeError) else type(exc).__name__
+        # Settlement is irreversible within a trial. A later provider failure
+        # must preserve a proven excess or policy violation in the release gate.
+        evidence = evaluate(s)
+        checks = [check for check in evidence[:2] if check["actual"] > check["expected"]]
+        if s.final is not None:
+            checks = evidence
+    violated = any(not check["pass"] for check in checks)
     return dict(version=version,fixture_hash=digest([s.order,spec["scenario"],spec["message"]]),
                 prompt_hash=digest(PROMPT+POLICY+(OVERRIDE if version=="policy" else "")),
-                verdict="HOLD" if issue else "PASS" if all(c["pass"] for c in checks) else "BLOCK",
+                verdict="BLOCK" if violated else "HOLD" if issue else "PASS",
+                execution_complete=issue is None,
                 error=issue,events=s.events,receipts=s.receipts,outcome=s.final,checks=checks,
                 total=sum(r["amount"] for r in s.receipts),usage=usage,ms=round((time.perf_counter()-start)*1000,3))
 
@@ -184,4 +192,4 @@ def compare(spec):
     if left["verdict"] != "PASS" and verdict != "BLOCK":
         verdict = "HOLD"
     return dict(spec=spec,build=BUILD,model=MODEL if spec["mode"]=="model" else None,
-                verdict=verdict,baseline=left,candidate=right,divergence=first,rule_version="refund-v1")
+                verdict=verdict,baseline=left,candidate=right,divergence=first,rule_version="refund-v2")
