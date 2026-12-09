@@ -68,20 +68,24 @@ jobs:
       - name: Boot gated image in ephemeral staging
         run: |
           docker build --build-arg BUILD_SHA="$GITHUB_SHA" -t replaydesk-staging .
-          docker run -d --name replaydesk -p 127.0.0.1:8765:8765 replaydesk-staging
+          export REPLAY_WORKSPACE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$REPLAY_WORKSPACE_TOKEN"
+          docker run -d --name replaydesk -e REPLAY_WORKSPACE_TOKEN -p 127.0.0.1:8765:8765 replaydesk-staging
           wait_for_service() {
             curl --silent --show-error --fail --retry 20 --retry-all-errors --retry-delay 1 \
               --max-time 3 --retry-max-time 45 --output /tmp/version.json http://127.0.0.1:8765/version
           }
           wait_for_service
           python -c 'import json,os; assert json.load(open("/tmp/version.json"))["build"] == os.environ["GITHUB_SHA"]'
-          python verify-deployment.py http://127.0.0.1:8765 --output stage-receipt.json
+          python verify-deployment.py http://127.0.0.1:8765 --workspace --output stage-receipt.json
           docker restart --timeout 2 replaydesk
           wait_for_service
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          from urllib.request import urlopen
+          from urllib.request import Request, build_opener, urlopen
+          from replaydesk_client import RefuseRedirects
           path = Path("stage-receipt.json")
           receipt = json.loads(path.read_text())
           for run in receipt["runs"]:
@@ -91,6 +95,12 @@ jobs:
               assert saved["report"]["verdict"] == run["verdict"]
               assert saved["report"]["candidate"]["total"] == run["settled_paise"]
               run["reopened_after_restart"] = True
+          review = receipt["workspace"]["review"]
+          request = Request(receipt["service"] + "/api/reviews/" + review["id"],
+                            headers={"Authorization": "Bearer " + os.environ["REPLAY_WORKSPACE_TOKEN"]})
+          with build_opener(RefuseRedirects()).open(request, timeout=5) as response:
+              assert json.load(response) == review
+          receipt["workspace"]["reopened_after_restart"] = True
           path.write_text(json.dumps(receipt, indent=2) + "\n")
           print("Both decisions and their settled totals survived a container restart.")
           PY
