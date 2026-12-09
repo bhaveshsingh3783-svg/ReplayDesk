@@ -123,7 +123,7 @@ async function main() {
     await click("sample");
     assert.equal(await evaluate("document.getElementById('verdict').textContent"), "BLOCK");
     assert.equal(await evaluate("document.querySelectorAll('#report tbody tr').length"), 2);
-    assert.match(await evaluate("document.getElementById('report').textContent"), /1,598\.00/);
+    assert.ok(await evaluate("document.getElementById('report').textContent.includes(new Intl.NumberFormat(undefined, {style:'currency', currency:'INR'}).format(1598))"));
     await click("replay");
     assert.match(await evaluate("document.getElementById('comparison').textContent"), /PASS/);
     await click("export");
@@ -147,6 +147,15 @@ async function main() {
     await page.send("DOM.setFileInputFiles", {nodeId, files: [path.join(root, "examples/refund-run.json")]});
     await idle();
     assert.match(await evaluate("document.getElementById('resultTitle').textContent"), /integration-store/);
+    const longIdentifiers = JSON.parse(await fs.readFile(path.join(root, "examples/refund-run.json"), "utf8"));
+    longIdentifiers.project = "p".repeat(80);
+    longIdentifiers.run_id = "r".repeat(80);
+    const longFile = path.join(temporary, "long-identifiers.json");
+    await fs.writeFile(longFile, JSON.stringify(longIdentifiers));
+    await page.send("DOM.setFileInputFiles", {nodeId, files: [longFile]});
+    await idle();
+    assert.ok(await evaluate("document.getElementById('resultTitle').textContent.includes('p'.repeat(80))"));
+    assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth"), "long identifiers overflow at 375 pixels");
     const invalid = path.join(temporary, "invalid.json");
     await fs.writeFile(invalid, "not json");
     await page.send("DOM.setFileInputFiles", {nodeId, files: [invalid]});
@@ -159,9 +168,14 @@ async function main() {
     await eventually(() => evaluate("document.getElementById('token')?.value === '' && typeof busy !== 'undefined' && !busy"), "reload");
     assert.match(await evaluate("document.getElementById('status').textContent"), /workspace token/i);
     assert.equal(await evaluate("document.querySelectorAll('#history button').length"), 0);
+    assert.equal(await evaluate("document.getElementById('resultTitle').textContent"), "Execution review");
+    assert.equal(await evaluate("document.getElementById('verdict').textContent"), "Ready to import");
+    assert.equal(await evaluate("document.querySelectorAll('#report tbody tr').length"), 0);
+    assert.equal(await evaluate("document.getElementById('comparison').textContent"), "");
+    assert.equal(await evaluate("document.getElementById('actions').hidden"), true);
     await evaluate("document.getElementById('token').value='isolated-ui-test'");
     await click("connect");
-    assert.equal(await evaluate("document.querySelectorAll('#history button').length"), 2);
+    assert.equal(await evaluate("document.querySelectorAll('#history button').length"), 3);
     assert.deepEqual(page.errors, []);
     const receipt = {
       recorded_at: new Date().toISOString(), browser: (await browserControl.send("Browser.getVersion")).product,
@@ -169,7 +183,7 @@ async function main() {
       checks: ["missing token", "invalid token", "valid connection", "sample review", "readable currency", "receipt timeline",
         "sandbox comparison", "download original and sandbox", "real file import", "invalid file error", "saved history",
         "reload clears token and displayed private data", "reconnect restores reviews", "no uncaught JavaScript errors",
-        "no page overflow at 375, 768 and 1440 pixels"], screenshots
+        "no page overflow at 375, 768 and 1440 pixels", "80-character IDs wrap at 375 pixels"], screenshots
     };
     await fs.writeFile(path.join(root, "evidence/PRODUCT-BROWSER.json"), JSON.stringify(receipt, null, 2) + "\n");
     console.log(JSON.stringify(receipt, null, 2));
