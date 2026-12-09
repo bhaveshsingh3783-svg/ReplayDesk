@@ -9,3 +9,15 @@ Repository bhaveshsingh3783-svg/ReplayDesk, environment dev
 Model access Needs configuration
 Source https://infriqa.ai/applications/ReplayDesk-315309a8
 This is a transcription of observed status fields.
+
+December 9 follow-up after verified main publication
+GitHub main 9039bc5f41a297ece5b0cc023f477a5cebaea5cf
+Main release pipeline 48275863198 succeeded, including authenticated container workflow and restart persistence
+Infriqa GitHub App installation 190810325 approved for ReplayDesk only
+Fresh Studio session 9002da1f-c346-4841-97d4-0c1f8589bb43 bound existing app ReplayDesk-315309a8
+Preview READY opens a degraded overview showing an empty source tree
+Configuration Rescan Repository did not resolve the source issue
+Ship dock exposed Start deploy (Free), but automatic approval review rejected starting a deployment from the degraded preview
+No paid upgrade or successful persistent deployment occurred
+Follow-up ticket tkt-30cfe886a484 submitted successfully and engineering notification confirmed in the UI
+The ticket asks for source-cache recovery, persistent storage guidance and hackathon eligibility confirmation
