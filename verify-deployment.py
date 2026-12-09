@@ -39,6 +39,13 @@ def verify(base):
         result = report["report"]
         if result["verdict"] != expected:
             raise RuntimeError("Unexpected release decision for " + candidate)
+        expected_total = 159800 if candidate == "retry" else 79900
+        if result["candidate"]["total"] != expected_total:
+            raise RuntimeError("Unexpected settled amount for " + candidate)
+        if result["baseline"]["verdict"] != "PASS" or result["baseline"]["total"] != 79900:
+            raise RuntimeError("Reference control failed for " + candidate)
+        if request("/runs/" + rid + "/report") != report:
+            raise RuntimeError("Downloaded report differs from the saved run.")
         runs.append({"candidate": candidate, "run_id": rid, "verdict": result["verdict"],
                      "settled_paise": result["candidate"]["total"], "attempt": report["attempt"],
                      "elapsed_seconds": round(time.monotonic()-start,3)})
