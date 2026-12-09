@@ -23,16 +23,16 @@ Critical review found three additional weaknesses during this implementation. A 
 
 PRODUCT-TESTS.txt records 29 passing Python tests and 11 passing JavaScript tests. The latter include 60 browser/server fixture comparisons. QUALITY-HTTP.json records Waitress 3.0.2, real import/client calls, maximum-record imports, response security checks, 16 concurrent retries creating one lab job, and reports surviving a process restart. All data used for these checks is synthetic. No paid model calls occurred.
 
-PRODUCT-BROWSER.json records an executed Edge browser run covering missing and invalid tokens, valid connection, the sample, a real JSON file input, malformed input, readable amounts, timeline, sandbox, downloaded evidence, history and reconnect. Screenshots cover 375, 768 and 1,440 pixels with no page overflow. Later repeated browser runs stalled during navigation to localhost before receiving an HTTP response. The cause remains unverified. A repeatable cross-environment browser run remains an open gate despite the earlier successful run. The updated CI workflow includes that test and still awaits publication and execution.
+PRODUCT-BROWSER.json records an executed Edge browser run covering missing and invalid tokens, valid connection, the sample, a real JSON file input, malformed input, readable amounts, timeline, sandbox, downloaded evidence, history and reconnect. Screenshots cover 375, 768 and 1,440 pixels with no page overflow. Later repeated browser runs stalled during navigation to localhost before receiving an HTTP response. The cause remains unverified. The same browser test subsequently passed on a clean GitHub-hosted runner. The local Windows navigation failure remains recorded, and the hosted run establishes a separate successful execution of the full workflow.
 
 ## Seven critical review rounds
 
 1. Architecture review retained a bounded single-instance service and added an explicit input contract. Production topology and volume alignment remain open.
 2. Reliability and security review added input bounds, authenticated private routes, idempotent persistence, conflict handling, Host validation, safe client transport and tested backup recovery. Full penetration testing and per-user authorization remain outside this release.
-3. UX review executed the import-to-export flow and inspected responsive screenshots. Repeated browser navigation reliability and an independent first-time user's assessment remain open.
+3. UX review executed the import-to-export flow and inspected responsive screenshots. The complete flow also passed on GitHub's clean runner. An independent first-time user's assessment remains open.
 4. Competitive review found that established tools already offer tracing, code evaluation and CI gates. The proposed advantage is the focused refund investigation workflow. User adoption and superior outcomes remain unproven.
 5. Deployment review rechecked Infriqa on December 9. INFRIQA-STATUS.txt shows Not deployed and no endpoint. INFRIQA-STUDIO.txt shows Preview pending, readiness 45 percent and four inferred model environment fields blocking ship. Those fields are optional for the deterministic product. Support resolution remains unverified.
-6. Submission review updated the overview and retained the official final deadline of December 20 at 11:59 PM IST. Eligibility after the separate December 8 milestone, latest public code, persistent deployment and the final cloud walkthrough remain open.
+6. Submission review updated the overview and retained the official final deadline of December 20 at 11:59 PM IST. Eligibility after the separate December 8 milestone, persistent deployment and the final cloud walkthrough remain open.
 7. Independent final judging remains incomplete. The earlier independent reviewer found a packaging defect, then stopped at a usage limit. This report is an author assessment supported by executable evidence.
 
 ## Provisional scoring under the existing rubric
@@ -47,11 +47,18 @@ These are local-candidate scores using the same two-point checks as the earlier 
 | Build, 30 percent | 6 | 8 | 8 | Working import, persistent API, client, gate, sandbox and executed regression tests. Deduct 2 for no credentialed end-to-end live-agent integration. |
 | Operate, 30 percent | 4 | 6 | 6 | Health, failure handling, concurrency, restart and backup recovery. Deduct 2 for no persistent Infriqa service and 2 for absent production latency/cost evidence. |
 | Value and originality, 10 percent | 4 | 4 | 4 | Concrete failure checks and recorded external examples. Deduct 2 each for absent independent user validation, narrow coverage and unproven competitive advantage. |
-| Demo, 5 percent | 6 | 6 | 6 | Existing public flow and walkthrough, new plain-language workspace screenshots and one executed browser workflow. Deduct 2 for the final Infriqa video and 2 for repeatable updated first-time/mobile validation. |
-| Weighted total | 52 | 64 | 69 | The remaining deployment, publication, adoption and repeatability gaps prevent a complete submission. |
+| Demo, 5 percent | 6 | 6 | 8 | Existing public flow and walkthrough, plain-language workspace, three responsive screenshots and successful local plus hosted browser workflows. Deduct 2 for the final Infriqa operations video. |
+| Weighted total | 52 | 64 | 70 | The remaining deployment, real integration and adoption gaps prevent a complete submission. |
 
 ## Remaining product limitations
 
 The workspace accepts one normalized currency per export and serves one trusted team per installation. It requires the integrator to reconcile receipts and declare eligibility, limits and completeness. Provider-specific connectors, real refund interception, SSO, roles and automatic retention are pending. The sandbox demonstrates a policy counterfactual. A fresh execution of the actual corrected adapter remains necessary for release confidence.
 
-The Docker CLI is installed, but its local Linux engine was unavailable during this check. The modified image still requires an executed build. GitHub remains on a001b611916c52b1d3b4a0b4b4dda774bf2a2b25 until authenticated publication succeeds. The old public static demo does not contain this workspace. No new cloud subscription was purchased.
+The Docker CLI is installed, but its local Linux engine was unavailable during this check. The modified image subsequently built and passed HTTP/restart checks on GitHub's runner. The source was published through the authenticated GitHub editor into refund-workspace-verified. The workspace requires the Python service. No new cloud subscription was purchased.
+
+
+## Hosted verification
+
+GitHub run 48270766497 succeeded for commit 7646e0e9215f5a910cd6435825447c7125dde336. The evaluate job completed in 24 seconds and container staging in 19 seconds. The browser step completed in 11 seconds. The run produced quality-http-evidence, release-evidence and staging-receipt artifacts. The quality artifact includes responsive screenshots generated on the runner. [Executed pipeline](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
+
+The 40 transferred text files were fetched from the remote branch and compared with the local reviewed files. The only initial difference was an added final newline in the historical test log. The local log was normalized to match. The first hosted run reported deprecated Node 20 action runtimes. The workflow was updated to verified v7 action commits with checkout credential persistence disabled. That workflow update receives its own complete verification run before promotion.
