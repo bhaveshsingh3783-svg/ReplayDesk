@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Review recorded AI order changes and test refund agents before release."><title>ReplayDesk · Release console</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
-<script defer src="/order-audit.js"></script>
-<script defer src="/published-cases.js"></script>
-<script defer src="/case-desk.js"></script></head>
-<body><a class="skip" href="#console">Skip to the refund test</a><header><div class="wrap bar"><a class="brand" href="/"><span class="logo" aria-hidden="true">↺</span>ReplayDesk</a><nav aria-label="Workspace"><button id="consoleTab" aria-current="page">Release console</button><button id="historyTab">Run history</button></nav><span class="workspace">Release reviews</span></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Review recorded AI order changes and test refund agents before release."><title>ReplayDesk · Release console</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<script defer src="order-audit.js"></script>
+<script defer src="published-cases.js"></script>
+<script defer src="case-desk.js"></script></head>
+<body><a class="skip" href="#console">Skip to the refund test</a><header><div class="wrap bar"><a class="brand" href="./"><span class="logo" aria-hidden="true">↺</span>ReplayDesk</a><nav aria-label="Workspace"><a href="workspace">Review your refund records</a><button id="consoleTab" aria-current="page">Release console</button><button id="historyTab">Run history</button></nav><span class="workspace">Release reviews</span></div></header>
 <main class="wrap"><section id="overview" aria-labelledby="promise">
 <div class="lead"><div class="pitch"><p class="publine">Recorded agent review</p><h1 class="heading-1" id="promise">Right order.<br>Wrong keyboard.</h1><p class="body-3">ReplayDesk checks what a support agent changed before you release it. In this recorded exchange, the store accepted the wrong keyboard. See exactly where the agent went wrong.</p><button class="try-case button-md" id="openReplay" type="button">Inspect the exchange <span aria-hidden="true">→</span></button><small class="caption-2">Published GPT-4o mini run · no sign in</small></div>
 <figure class="receipt-preview"><figcaption><span>Exchange record</span><b>Task 0</b></figcaption><div class="paper"><div class="receipt-line"><strong>Mechanical keyboard</strong><span>Layout</span></div><div class="receipt-line"><span>Expected replacement</span><b>Full size</b></div><div class="receipt-line duplicate"><span>Store accepted</span><b>80%</b></div><div class="receipt-total"><span>Backlight</span><strong>None → RGB</strong></div></div><p>Source: foundation-models / τ²-bench retail</p></figure></div>
