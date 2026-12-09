@@ -10,15 +10,19 @@ Persistent authenticated refund reviews, normalized import, readable investigati
 
 ## Publication
 
-Origin is https://github.com/bhaveshsingh3783-svg/ReplayDesk.git. Review branch is refund-workspace-verified. Pull request 1 is open and awaits merge after these evidence updates. The GitHub browser editor works. Git fetch works. CLI publishing authentication is unavailable. File uploads and artifact downloads through the browser repeatedly lose the connection. Use the visible text editor for publishing. Never suggest the declined ChatGPT GitHub plugin.
+Origin is https://github.com/bhaveshsingh3783-svg/ReplayDesk.git. Pull request 1 merged into main as 9039bc5f41a297ece5b0cc023f477a5cebaea5cf. Main release run 48275863198 passed in 53 seconds and Pages run 48275861493 passed in 38 seconds. The GitHub browser editor and git fetch work. CLI publishing authentication is unavailable. File uploads and artifact downloads through the browser repeatedly lose the connection. Use the visible text editor for publishing. Never suggest the declined ChatGPT GitHub plugin.
 
-All 40 transferred text files previously matched the local source after line-ending normalization. Repeat that comparison after final evidence publishing, merge PR 1, then fetch and verify main and its CI. Screenshots are available locally and generated in CI artifacts.
+All 40 transferred text files matched fetched main after line-ending normalization. Screenshots are available locally and generated in CI artifacts. The public Pages sample was exercised again after the merge. The INR 799 trial blocked two receipts totaling INR 1,598, and the corrected trial passed with one INR 799 receipt.
 
 ## Infriqa access and deployment
 
 Application ReplayDesk-315309a8 and Studio session 0a990b83 remain the targets. A READY preview opened a degraded overview showing an empty repository and no runnable unit. The repository picker confirmed no GitHub App connection. The user explicitly approved the Infriqa App for ReplayDesk only, including its requested code, pull-request, secrets and workflow access. GitHub email verification succeeded. Installation 190810325 returned success. Infriqa now lists one connected repository and its source editor opens.
 
-The existing preview is stale. After merging, refresh the repository analysis and rebuild the actual Python Docker service. Verify a working /workspace, /version, /health and authenticated review flow. Studio still inferred optional model environment fields as deployment requirements. A workspace token and persistent /data volume are needed for the private hosted workspace. Never invent provider credentials or purchase hosting. Creating or entering a new authentication credential in the browser requires a user handoff. Existing support ticket tkt-0c9a3a71a87a has no verified resolution.
+A fresh Studio session 9002da1f-c346-4841-97d4-0c1f8589bb43 attached the authorized repository and bound the existing application. Preview again reached READY while its actual URL showed an empty repository, no README and no runnable unit. Logs at 2026-12-09T10:00:58Z show reuse of the local repository cache, correlation pvw_replaydesk_1796810458. Configuration rescan did not fix it. Root source and Docker behavior are verified independently on GitHub. The backend checkout/cache needs investigation by Infriqa.
+
+The new ship dock exposed Start deploy (Free). Automatic approval review rejected starting it because the degraded source would risk a broken deployment. No deployment or paid upgrade was completed. Configuration lists the model API key as optional and the lab operator token as required. The actual private workspace needs REPLAY_WORKSPACE_TOKEN, HTTPS and persistent /data. Creating or entering a new authentication credential in the browser requires a user handoff.
+
+Authorized follow-up support ticket tkt-30cfe886a484 was submitted successfully, referring to tkt-0c9a3a71a87a. It includes the main CI, fresh session, preview URL, cache logs, expected runtime and eligibility question. The UI confirmed engineering notification. Resolution remains open. After source recovery, verify /workspace, /version, /health and authenticated review persistence on the actual hosted endpoint.
 
 ## Remaining submission requirements
 
