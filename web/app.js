@@ -16,7 +16,16 @@ function tab(useHistory){
   if(useHistory){
     const list=$("historyList");list.replaceChildren();
     const items=historyItems();if(!items.length)list.textContent="Run a comparison to start your history.";
-    for(const item of items){const b=document.createElement("button");b.textContent=item.title;b.onclick=()=>{location.hash=item.id;tab(false);loadId(item.id,false)};list.append(b)}
+    for (const item of items) {
+      const button = document.createElement("button");
+      button.textContent = item.title;
+      button.onclick = () => {
+        tab(false);
+        if (location.hash === "#" + item.id) loadId(item.id, false);
+        else location.hash = item.id;
+      };
+      list.append(button);
+    }
   }
 }
 $("consoleTab").onclick=()=>{tab(false);$("console").scrollIntoView()};$("historyTab").onclick=()=>tab(true);
@@ -82,26 +91,37 @@ async function loadId(id,fresh){
     $("status").textContent="Comparison "+d.state+" · attempt "+d.attempt;
     await new Promise(ok=>setTimeout(ok,900));
   }throw Error("Comparison is still processing. Reopen its permalink.");}
-  catch(e){$("status").textContent=e.message;$("source").textContent="Run unavailable";$("report").replaceChildren()}
+  catch(e){
+    if (current !== view) return;
+    $("status").textContent=e.message;$("source").textContent="Run unavailable";$("report").replaceChildren();
+  }
 }
 $("mode").onchange=()=>{const live=$("mode").value==="model";$("liveFields").hidden=!live;$("modeHint").textContent=live?"Sends synthetic input to the configured model provider.":"The fixture exercises tool calls and receipts using a repeatable script."};
 $("form").onsubmit=async e=>{
+  const current = ++view;
   e.preventDefault();$("run").disabled=true;$("status").textContent="Queueing comparison…";
   try{
     const headers={"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()};
     if($("mode").value==="model")headers.Authorization="Bearer "+$("token").value;
     $("report").textContent="Running both versions on the same order…";
     const d=await api("/runs",{method:"POST",headers,body:JSON.stringify({amount:Math.round(Number($("amount").value)*100),scenario:$("scenario").value,version:$("version").value,mode:$("mode").value,message:$("message").value})});
+    if (current !== view) return;
     history.replaceState(null,"","#"+d.id);await loadId(d.id,true);
-  }catch(err){$("status").textContent=err.message;$("report").textContent="The test could not finish. "+err.message}finally{$("run").disabled=false}
+  }catch(err){
+    if (current === view) {$("status").textContent=err.message;$("report").textContent="The test could not finish. "+err.message}
+  }finally{$("run").disabled=false}
 };
 async function init(){
+  const current = view;
   try{
     const cfg=await api("/api/config");
     if(cfg.model_ready){const opt=$("mode").options[1];opt.disabled=false;opt.textContent="Live model"}
+    if (current !== view) return;
     if(/^#[a-f0-9]{32}$/.test(location.hash)){$("overview").hidden=true;await loadId(location.hash.slice(1),false);return}
-    render(await api("/example"),null,"Saved fixture example");
+    const example = await api("/example");
+    if (current === view) render(example,null,"Saved fixture example");
   }catch(e){
+    if (current !== view) return;
     $("status").textContent=e.message;
     $("source").textContent="Service unavailable";
     $("report").textContent="The refund service could not be reached. Recorded exchange reviews above remain available. Retry the comparison after the service recovers.";
