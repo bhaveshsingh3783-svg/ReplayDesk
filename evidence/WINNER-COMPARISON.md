@@ -1,6 +1,6 @@
 # What five comparable winners changed in ReplayDesk
 
-The 2026 Infriqa challenge runs November 30–December 13. Its published brief specifies design, build, operations, usefulness and demonstration. I could verify five winners of Google's completed ADK Hackathon. Public results identify the winners and the teams' entries describe their products. Individual judges' score sheets, task-by-task reliability and internship selections are unavailable. The lessons below are engineering judgments.
+The 2026 Infriqa challenge runs November 30–December 20, according to the official listing checked on December 9. Its published brief specifies design, build, operations, usefulness and demonstration. I could verify five winners of Google's completed ADK Hackathon. Public results identify the winners and the teams' entries describe their products. Individual judges' score sheets, task-by-task reliability and internship selections are unavailable. The lessons below are engineering judgments.
 
 | Verified winner | Task the team demonstrated | What a reviewer can inspect in ReplayDesk |
 |---|---|---|
