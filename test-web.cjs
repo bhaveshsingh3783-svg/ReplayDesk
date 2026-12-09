@@ -66,3 +66,70 @@ test("route failures produce an actionable error", async () => {
   vm.runInContext(definition, context);
   await assert.rejects(vm.runInContext('api("/api/config")', context), /deployment route/);
 });
+
+test("late initialization responses preserve a newer selected report", async () => {
+  const definition = app.slice(app.indexOf("async function init()"), app.indexOf("\ninit();"));
+  for (const fails of [false, true]) {
+    let finishExample;
+    const nodes = Object.fromEntries(["status", "source", "report"].map(id => [id, {textContent: "Selected report"}]));
+    const context = vm.createContext({
+      view: 0, location: {hash: ""}, $: id => nodes[id],
+      api: async resource => resource === "/api/config" ? {model_ready: false} : new Promise((resolve, reject) => {
+        finishExample = () => fails ? reject(Error("Delayed outage")) : resolve({});
+      }),
+      render: () => { nodes.report.textContent = "Stale example"; }
+    });
+    vm.runInContext(definition, context);
+    const pending = vm.runInContext("init()", context);
+    await new Promise(resolve => setImmediate(resolve));
+    context.view = 1;
+    finishExample();
+    await pending;
+    assert.equal(nodes.report.textContent, "Selected report");
+    assert.equal(nodes.source.textContent, "Selected report");
+  }
+});
+
+test("history selection loads once for changed and current hashes", () => {
+  const id = "a".repeat(32);
+  const buttons = [];
+  const nodes = {};
+  const loads = [];
+  let hash = "";
+  let onHashChange;
+  const context = vm.createContext({
+    $: name => nodes[name] ||= {toggleAttribute() {}, replaceChildren() {}, append(button) { buttons.push(button); }},
+    document: {createElement: () => ({})},
+    historyItems: () => [{id, title: "Saved review"}],
+    location: {get hash() { return hash; }, set hash(value) { hash = "#" + value; }},
+    loadId: value => loads.push(value),
+    window: {addEventListener: (event, callback) => { onHashChange = callback; }}
+  });
+  vm.runInContext(app.slice(app.indexOf("function tab("), app.indexOf('$("consoleTab").onclick')), context);
+  vm.runInContext(app.slice(app.indexOf('window.addEventListener("hashchange"'), app.indexOf("function connectServiceMetrics")), context);
+  vm.runInContext("tab(true)", context);
+  buttons[0].onclick();
+  assert.equal(loads.length, 0);
+  onHashChange();
+  assert.deepEqual(loads, [id]);
+  buttons[0].onclick();
+  assert.deepEqual(loads, [id, id]);
+});
+
+test("a stale failed request cannot clear a newer run", async () => {
+  let rejectRequest;
+  const nodes = Object.fromEntries(["status", "source", "report"].map(id => [id, {
+    textContent: "Current report", replaceChildren() { this.textContent = ""; }
+  }]));
+  const context = vm.createContext({
+    $: id => nodes[id], api: () => new Promise((resolve, reject) => { rejectRequest = reject; })
+  });
+  const start = app.indexOf("let view=");
+  vm.runInContext(app.slice(start, app.indexOf('$("mode").onchange', start)), context);
+  const pending = vm.runInContext('loadId("older", false)', context);
+  vm.runInContext("view++", context);
+  rejectRequest(Error("Old request failed"));
+  await pending;
+  assert.equal(nodes.report.textContent, "Current report");
+  assert.equal(nodes.status.textContent, "Current report");
+});
