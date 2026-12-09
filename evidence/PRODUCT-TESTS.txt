@@ -4,6 +4,7 @@ test_worker_exception_holds_immediately_and_next_job_completes (test_quality.Hea
 test_standalone_generation_has_no_external_assets (test_quality.PackagingTests.test_standalone_generation_has_no_external_assets) ... ok
 test_incomplete_allowed_settlement_holds (test_quality.PartialEvidenceTests.test_incomplete_allowed_settlement_holds) ... ok
 test_settled_violations_survive_provider_failure (test_quality.PartialEvidenceTests.test_settled_violations_survive_provider_failure) ... ok
+test_compact_export_stays_within_upload_limit (test_refund_review.ClientTests.test_compact_export_stays_within_upload_limit) ... ok
 test_remote_credentials_require_https_and_redirects_are_refused (test_refund_review.ClientTests.test_remote_credentials_require_https_and_redirects_are_refused) ... ok
 test_duplicate_observation_of_suppressed_receipt_stays_suppressed (test_refund_review.LedgerTests.test_duplicate_observation_of_suppressed_receipt_stays_suppressed) ... ok
 test_duplicate_operation_and_sandbox (test_refund_review.LedgerTests.test_duplicate_operation_and_sandbox) ... ok
@@ -29,25 +30,29 @@ test_recovery_and_evidence (test_replaydesk.ServiceTests.test_recovery_and_evide
 test_recovery_exhausted (test_replaydesk.ServiceTests.test_recovery_exhausted) ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 1.434s
+Ran 30 tests in 0.802s
 
 OK
-Γ£ö published source records reproduce the independently assessed counts (2.26ms)
-Γ£ö order, payment, and original-to-replacement pairing matter (0.277ms)
-Γ£ö publisher's outcome cannot override the actual receipt (0.1142ms)
-Γ£ö absent, orphaned, duplicate, rejected and truncated store records hold (0.2532ms)
-Γ£ö unsupported changes stay visible and prevent a passing batch (0.1237ms)
-Γ£ö missing task and incorrect domain produce actionable validation errors (0.344ms)
-Γ£ö CLI emits distinct process results for pass, block, and hold (238.7802ms)
-Γ£ö service endpoints preserve managed preview prefixes (1.7988ms)
-Γ£ö service assets resolve relative to both root and preview routes (1.3805ms)
-Γ£ö browser simulation matches the Python fixture across scenarios and amounts (157.9284ms)
-Γ£ö route failures produce an actionable error (1.1095ms)
-Γä╣ tests 11
-Γä╣ suites 0
-Γä╣ pass 11
-Γä╣ fail 0
-Γä╣ cancelled 0
-Γä╣ skipped 0
-Γä╣ todo 0
-Γä╣ duration_ms 336.1725
+
+✔ published source records reproduce the independently assessed counts (6.5728ms)
+✔ order, payment, and original-to-replacement pairing matter (0.367ms)
+✔ publisher's outcome cannot override the actual receipt (0.1326ms)
+✔ absent, orphaned, duplicate, rejected and truncated store records hold (0.2589ms)
+✔ unsupported changes stay visible and prevent a passing batch (1.2028ms)
+✔ missing task and incorrect domain produce actionable validation errors (0.9395ms)
+✔ CLI emits distinct process results for pass, block, and hold (273.2122ms)
+✔ service endpoints preserve managed preview prefixes (3.7806ms)
+✔ service assets resolve relative to both root and preview routes (3.8714ms)
+✔ browser simulation matches the Python fixture across scenarios and amounts (176.4875ms)
+✔ route failures produce an actionable error (2.5361ms)
+✔ late initialization responses preserve a newer selected report (5.5017ms)
+✔ history selection loads once for changed and current hashes (0.9505ms)
+✔ a stale failed request cannot clear a newer run (2.9525ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 402.239
