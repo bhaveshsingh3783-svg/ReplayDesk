@@ -14,10 +14,12 @@ from pathlib import Path
 from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 import engine
+import refund_review
 
 ROOT = Path(__file__).parent
 DB = Path(os.getenv("REPLAY_DB", str(ROOT / "data" / "replaydesk.db")))
 BOOT = threading.Event()
+WORKER_HEARTBEAT = 0.0
 
 @contextmanager
 def connection():
@@ -38,6 +40,7 @@ def initialize():
             owner TEXT, report TEXT)""")
         db.execute("CREATE INDEX IF NOT EXISTS queue ON runs(state,created)")
         db.execute("CREATE TABLE IF NOT EXISTS audit(id TEXT, at REAL, event TEXT)")
+        refund_review.initialize(db)
         db.execute("CREATE TABLE IF NOT EXISTS quota(day TEXT, actor TEXT, n INTEGER, PRIMARY KEY(day,actor))")
 
 def audit(db, rid, event):
@@ -86,7 +89,16 @@ def work_one():
         db.execute("UPDATE runs SET state='running',owner=?,attempt=attempt+1,started=? WHERE id=?",
                    (owner,time.time(),rid))
         audit(db,rid,"Started clean paired trial")
-    report = engine.compare(json.loads(job["spec"]))
+    try:
+        report = engine.compare(json.loads(job["spec"]))
+    except Exception as exc:
+        with connection() as db:
+            update = db.execute(
+                "UPDATE runs SET state='interrupted',ended=? WHERE id=? AND owner=? AND state='running'",
+                (time.time(), rid, owner))
+            if update.rowcount:
+                audit(db, rid, "Trial failed; release held (" + type(exc).__name__ + ")")
+        return True
     with connection() as db:
         update = db.execute("UPDATE runs SET state='done',report=?,ended=? WHERE id=? AND owner=? AND state='running'",
                             (json.dumps(report),time.time(),rid,owner))
@@ -95,9 +107,12 @@ def work_one():
     return True
 
 def worker():
+    global WORKER_HEARTBEAT
     while True:
         try:
-            if work_one():
+            worked = work_one()
+            WORKER_HEARTBEAT = time.monotonic()
+            if worked:
                 continue
         except Exception as exc:
             print("Worker issue:",type(exc).__name__,flush=True)
@@ -116,13 +131,32 @@ def application(env,start):
         return [raw]
     path,method = env["PATH_INFO"],env["REQUEST_METHOD"]
     try:
+        if path.startswith("/api/reviews"):
+            return refund_review.api(env, send, connection)
+        if method == "GET" and path in ("/workspace", "/workspace.js", "/workspace.css"):
+            name, mime = {"/workspace": ("workspace.html", "text/html; charset=utf-8"),
+                          "/workspace.js": ("workspace.js", "text/javascript"),
+                          "/workspace.css": ("workspace.css", "text/css")}[path]
+            return send("200 OK", (ROOT / "web" / name).read_bytes(), mime)
         if method == "GET" and path in ("/","/app.js","/style.css","/order-audit.js","/published-cases.js","/case-desk.js"):
             file,mime = {"/":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","text/javascript"),
                          "/style.css":("style.css","text/css")}.get(path,(path[1:],"text/javascript"))
             return send("200 OK",(ROOT/"web"/file).read_bytes(),mime)
         if method == "GET" and path == "/example":
             return send("200 OK",(ROOT/"web"/"example.json").read_bytes())
-        if method == "GET" and path in ("/version","/health","/api/config"):
+        if method == "GET" and path == "/health":
+            try:
+                with connection() as db:
+                    db.execute("SELECT id FROM runs LIMIT 1").fetchone()
+                    db.execute("SELECT id FROM reviews LIMIT 1").fetchone()
+            except sqlite3.Error:
+                return send("503 Service Unavailable", {"build": engine.BUILD, "status": "database unavailable"})
+            age = time.monotonic() - WORKER_HEARTBEAT
+            ready = WORKER_HEARTBEAT > 0 and age < 240
+            return send("200 OK" if ready else "503 Service Unavailable",
+                        {"build": engine.BUILD, "status": "ready" if ready else "worker unavailable",
+                         "worker_heartbeat_age_seconds": round(age, 1) if WORKER_HEARTBEAT else None})
+        if method == "GET" and path in ("/version","/api/config"):
             with connection() as db:
                 db.execute("SELECT 1").fetchone()
             return send("200 OK",dict(build=engine.BUILD,model_ready=model_ready(),
@@ -182,7 +216,7 @@ def main():
             daemon_threads=True
         make_server(host,port,application,server_class=LocalServer).serve_forever()
     else:
-        serve(application,host=host,port=port,threads=6,max_request_body_size=4096)
+        serve(application,host=host,port=port,threads=6,max_request_body_size=1048576)
 
 if __name__=="__main__":
     main()

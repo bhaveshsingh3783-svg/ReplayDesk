@@ -28,7 +28,7 @@ function simulate(spec,version){
   return {version,events,receipts,total,outcome,error,checks,ms:performance.now()-start,usage:{calls:0},fixture_hash:JSON.stringify(spec),verdict:error?"HOLD":checks.every(c=>c.pass)?"PASS":"BLOCK"};
 }
 function showOffline(){
-  const spec={scenario:$("scenario").value,amount:Math.round(Number($("amount").value)*100),mode:"browser fixture",message:"Please refund my order."};
+  const spec={version:$("version").value,scenario:$("scenario").value,amount:Math.round(Number($("amount").value)*100),mode:"browser fixture",message:"Please refund my order."};
   const a=simulate(spec,"fixed"),b=simulate(spec,$("version").value);
   let divergence=null;
   for(let i=0;i<Math.max(a.events.length,b.events.length);i++)if(JSON.stringify(a.events[i])!==JSON.stringify(b.events[i])){divergence=i+1;break}

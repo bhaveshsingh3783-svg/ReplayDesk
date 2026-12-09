@@ -1,0 +1,10 @@
+Observed in the authenticated Infriqa Studio UI on December 9, 2026.
+Session 0a990b83
+Repository scanned, code ready
+Readiness 45 percent
+Preview PENDING
+Deploy locked while environment configuration is required
+Architecture contains Python backend and SQLite database, two components and one edge
+Inferred environment fields OPENAI_API_KEY, REPLAY_OPERATOR_TOKEN, REPLAY_MODEL, REPLAY_DAILY_MODEL_PAIRS
+Source https://infriqa.ai/studio?view=assessment&ship=1
+This is a transcription of observed status fields. The application permits deterministic operation without those model settings.

@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-09",
+  "local_commit": "bcc9c18b1ecd3f5431ccd7b521a120a1c5d82560",
+  "remote_main": "a001b611916c52b1d3b4a0b4b4dda774bf2a2b25",
+  "existing_tests": {
+    "python": 10,
+    "node": 7,
+    "failed": 0
+  },
+  "reproductions": {
+    "standalone_generator": {
+      "exit": 0,
+      "external_dependencies": [
+        "style.css",
+        "app.js",
+        "order-audit.js",
+        "published-cases.js",
+        "case-desk.js"
+      ]
+    },
+    "violation_before_provider_failure": {
+      "verdict": "HOLD",
+      "settled_paise": 159800,
+      "order_paise": 79900,
+      "checks": []
+    },
+    "health_without_worker": {
+      "http_status": "200 OK",
+      "response": {
+        "build": "local",
+        "model_ready": false,
+        "scenarios": {
+          "delayed": "Delayed confirmation",
+          "valid": "Eligible refund",
+          "policy": "Ineligible order",
+          "declined": "Payment declined",
+          "outage": "Provider unavailable"
+        },
+        "versions": {
+          "retry": "Retry change",
+          "policy": "Policy prompt change",
+          "fixed": "Verified reference"
+        }
+      }
+    }
+  },
+  "browser_observations": {
+    "pages_demo": "Retry BLOCK 159800 paise, corrected PASS 79900 paise, archived batch 3 PASS / 2 BLOCK / 3 HOLD / 2 SKIP",
+    "infriqa": "Application Not deployed, Health Not connected, endpoint PENDING. Studio readiness 45%, Preview PENDING, 4 inferred env fields block deployment."
+  },
+  "unverified": [
+    "Live credentialed model behavior",
+    "Production persistence and uptime",
+    "Current milestone eligibility",
+    "Final Unstop submission",
+    "Full independent review interrupted by reviewer usage limit"
+  ]
+}

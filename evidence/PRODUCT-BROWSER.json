@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-09T08:51:11.704Z",
+  "browser": "Edg/158.0.4370.61",
+  "scope": "Real browser, actual local API and temporary SQLite database. Synthetic refund exports.",
+  "checks": [
+    "missing token",
+    "invalid token",
+    "valid connection",
+    "sample review",
+    "readable currency",
+    "receipt timeline",
+    "sandbox comparison",
+    "download original and sandbox",
+    "real file import",
+    "invalid file error",
+    "saved history",
+    "reload clears token and displayed private data",
+    "reconnect restores reviews",
+    "no uncaught JavaScript errors",
+    "no page overflow at 375, 768 and 1440 pixels"
+  ],
+  "screenshots": [
+    "WORKSPACE-1440.png",
+    "WORKSPACE-768.png",
+    "WORKSPACE-375.png"
+  ]
+}

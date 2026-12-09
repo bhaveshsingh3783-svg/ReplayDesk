@@ -1,8 +1,27 @@
 # ReplayDesk
 
-ReplayDesk helps a team decide whether a retail support agent is safe to release. It checks what the store accepted against what a task required. It also stress-tests a refund agent that can pay twice after a lost confirmation.
+ReplayDesk helps engineers investigate refund-agent failures using settlement evidence. Import your adapter's ledger export, inspect duplicate operations and policy violations, compare adapter safeguards in a sandbox, and export the decision. Reviews persist in a private single-team installation. The existing retail-trace auditor and fault-injection lab remain available.
+
+## Start the refund workspace
+
+Double-click `Start-ReplayDesk.cmd` on Windows, or run `python launch.py` from this folder. Python 3.10 or later is required. Open http://127.0.0.1:8765/workspace and choose **Load a labeled sample**. It displays a duplicate settlement of INR 1,598 against an INR 799 limit. Choose **Test adapter safeguards**, inspect the comparison, and export the evidence.
+
+For your own executions, choose **Choose refund JSON**. The input contract and integration example are in [PRODUCT-GUIDE.md](PRODUCT-GUIDE.md). The workspace stores normalized ledger fields in `data/replaydesk.db`. Hosted installations require `REPLAY_WORKSPACE_TOKEN` and HTTPS. Local operation and deterministic review need no model API key.
+
+```sh
+python review-refunds.py examples/refund-run.json --sandbox --output review.json
+```
+
+The included synthetic example intentionally exits 1 with BLOCK. PASS exits 0 and HOLD or invalid input exits 2. The gate uses the original evidence even when the sandbox passes. [Current executed checks and remaining launch blockers](evidence/PRODUCT-REVIEW.md)
+
+## Existing public sample lab
+
+The public static lab runs entirely in the browser. The private workspace requires the Python service. The complete refund workspace passed the hosted regression, real-browser and container-staging pipeline on the review branch. [Hosted verification](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
+
 
 [Open the live demo](https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html) · [Watch the walkthrough](evidence/ReplayDesk-Walkthrough.mp4) · [Inspect the passing CI run](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/46257456724)
+
+The December 9 baseline review is recorded in [QUALITY-REVIEW.md](evidence/QUALITY-REVIEW.md), with product improvements and hosted verification in [PRODUCT-REVIEW.md](evidence/PRODUCT-REVIEW.md). Reproduce the isolated HTTP, concurrency and restart checks with `python verify-quality.py`.
 
 ## Try it in one minute
 
@@ -29,11 +48,11 @@ The featured trial and the batch come from different recorded runs of the same m
 
 **Original ten-trial record** · [Pinned benchmark export](https://huggingface.co/datasets/foundation-models/eval-runs/blob/c13db40/tau2-bench/gpt-4o-mini/with-patch/agent-lens-retail-gpt4o-mini-direct-tau2-t10-k1/results.json)
 
-With Node 22 or later, replay either downloaded results file using `node audit-gate.cjs results.json decision.json`. For the bundled batch run `node audit-gate.cjs --published decision.json`. The exit codes are 0 for pass, 1 for block and 2 for hold or invalid input. A skipped trial holds a batch unless a proven mismatch already blocks it. Rebuild the minimized records with `node rebuild-samples.cjs single-results.json batch-results.json`, then regenerate the standalone browser edition using `python make_offline.py` from this directory. Run `node --test test-order-audit.cjs` to verify import, record matching and gate behavior.
+With Node 22 or later, replay either downloaded results file using `node audit-gate.cjs results.json decision.json`. For the bundled batch run `node audit-gate.cjs --published decision.json`. The exit codes are 0 for pass, 1 for block and 2 for hold or invalid input. A skipped trial holds a batch unless a proven mismatch already blocks it. Rebuild the minimized records with `node rebuild-samples.cjs single-results.json batch-results.json`, then regenerate the standalone browser edition using `python make_offline.py` from this directory. Run `node --test test-*.cjs` to verify import, record matching and gate behavior.
 
 ## Run the service
 
-**Run new comparisons on Windows:** extract the entire ZIP, then double-click `Start-ReplayDesk.cmd`. Requires Python 3.10 or later on PATH. The console opens at http://127.0.0.1:8765. Keep the terminal open while using it. On macOS or Linux run `python3 launch.py`. Local fixture mode uses only the Python standard library.
+**Run new comparisons on Windows:** extract the entire ZIP, then double-click `Start-ReplayDesk.cmd`. Requires Python 3.10 or later on PATH. The workspace opens at http://127.0.0.1:8765/workspace. Choose Sample lab to follow the comparison steps below. Keep the terminal open while using it. On macOS or Linux run `python3 launch.py`. Local fixture mode uses only the Python standard library.
 
 1. Choose **Delayed confirmation**, candidate **Retry change**, amount **₹799**. Click **Run comparison**.
 2. Compare the receipts. Both responses report completion. The reference settled ₹799 once. The candidate issued a second refund after the simulator recorded the first and withheld its acknowledgement.
@@ -87,14 +106,14 @@ The retry command intentionally exits **1**. Fixed exits **0** on fixture succes
 
 The included GitHub Actions workflow tests the repository and uploads the gate report even on failure. Only a passing gate reaches the job that builds the image, starts an ephemeral staging container, checks its commit through `/version` and runs a blocked and a corrected fixture through its HTTP interface. Manual dispatch can select the intentionally faulty release. Select live mode and use the repository secret for model evidence. For persistent Infriqa promotion, use a reviewed passing commit and the provider's deployment approval flow. Hosted CI completed both jobs. The staging receipt records the original order totals and the checks after a container restart. Persistent Infriqa deployment is pending.
 
-**Operational diagnostics.** GET `/api/metrics` returns queue state, oldest queued time and verdict counts. GET `/health` checks the database, and `/version` exposes the build identifier. Each report carries attempt history, timestamps, model calls, tokens and side latency. If jobs queue up, inspect the oldest run and check the worker lease; a hard interruption can require four minutes before recovery. Review HOLD reports before promotion. A synthetic outage holds without charging the provider.
+**Operational diagnostics.** GET `/api/metrics` returns queue state, oldest queued time and verdict counts. GET `/health` checks the queue schema and worker progress, returning HTTP 503 when unavailable. GET `/version` exposes the build identifier. Each report carries attempt history, timestamps, model calls, tokens and side latency. If jobs queue up, inspect the oldest run and check the worker lease; a hard interruption can require four minutes before recovery. Review HOLD reports before promotion. A synthetic outage holds without charging the provider. A proven excess refund or policy violation remains BLOCK when a later provider error interrupts the trial. Worker exceptions immediately mark the job interrupted and keep subsequent jobs available.
 
 **Local evidence.** `evidence/summary.json` summarizes 60 deterministic fixture comparisons. The reference candidate passed 20/20. The retry change was blocked in 10/20, and the relaxed policy candidate in 5/20. These are controlled-case counts. The recovery JSON records a deliberately expired lease and successful second attempt. The queue benchmark compares the same SQL lookup with and without the (state, created) index against 12,020 synthetic history rows. It retains query plans and 60 alternating samples per strategy. These timings measure local queue selection only. Raw suites include true/false customer outcome and receipt checks.
 
 ## Infriqa deployment handoff
 
 1. Use a public repository containing the extracted project at its root, including the hidden `.github/workflows` directory. Keep the database and secrets outside Git.
-2. Connect that repository to Infriqa and review the inferred architecture against the diagram. Choose one container, port 8765 (or the platform-provided PORT), and a persistent writable volume at /data for UID 10001. Supply build commit as BUILD_SHA and model settings through secret configuration. If the selected hosting option has ephemeral storage only, arrange persistent storage before claiming durable operation.
+2. Connect that repository to Infriqa and review the inferred architecture against the diagram. Choose one container, port 8765 (or the platform-provided PORT), and a persistent writable volume at /data for UID 10001. Supply build commit as BUILD_SHA and REPLAY_WORKSPACE_TOKEN through secret configuration. Model settings are optional for the refund workspace and fixture lab. If the selected hosting option has ephemeral storage only, arrange persistent storage before claiming durable operation.
 3. Build the Dockerfile, approve deployment and check the public /health and /version. Run `python verify-deployment.py https://YOUR-HOST --output infriqa-receipt.json` against your service. It sends two fixture jobs, repeats each idempotency key and saves the observed release decisions and queue metrics. Run a fresh judge comparison, restart once and reopen its permalink. Keep the previous passing image digest for rollback. Once restored, rerun eligible and delayed controls.
 4. Capture the actual Infriqa topology, public URL, CI failure and recovery, deployment identifier, and measured live before/after evidence. Record the final Design → Build → Operate video on the deployed instance. Submit the repository, diagrams, evidence, video and URL on Unstop.
 

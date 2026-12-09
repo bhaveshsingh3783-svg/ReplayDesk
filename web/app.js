@@ -1,5 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
+const endpoint = path => new URL(path.replace(/^\//, ""), document.baseURI).toString();
 const money = n => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR"}).format(n/100);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const pretty = x => esc(JSON.stringify(x,null,2));
@@ -15,7 +16,16 @@ function tab(useHistory){
   if(useHistory){
     const list=$("historyList");list.replaceChildren();
     const items=historyItems();if(!items.length)list.textContent="Run a comparison to start your history.";
-    for(const item of items){const b=document.createElement("button");b.textContent=item.title;b.onclick=()=>{location.hash=item.id;tab(false);loadId(item.id,false)};list.append(b)}
+    for (const item of items) {
+      const button = document.createElement("button");
+      button.textContent = item.title;
+      button.onclick = () => {
+        tab(false);
+        if (location.hash === "#" + item.id) loadId(item.id, false);
+        else location.hash = item.id;
+      };
+      list.append(button);
+    }
   }
 }
 $("consoleTab").onclick=()=>{tab(false);$("console").scrollIntoView()};$("historyTab").onclick=()=>tab(true);
@@ -58,12 +68,18 @@ function render(r,id,source,audit=[]){
   const checks=b.checks.map(c=>'<tr><th scope="row">'+esc(names[c.rule]||c.rule)+'</th><td>'+value(c,c.expected)+'</td><td>'+value(c,c.actual)+'</td><td class="'+(c.pass?'good':'bad')+'">'+(c.pass?"Pass":"Fail")+'</td></tr>').join("");
   $("source").textContent=source;
   const fix=document.getElementById("form") && blocked && r.spec.version!=="fixed"?'<button type="button" class="fix" id="testFix">Test the corrected version →</button>':"";
-  $("report").innerHTML='<section class="verdict" data-state="'+r.verdict+'"><div><h3>'+title+'</h3><p>'+esc(summary)+'</p>'+fix+'</div></section><div class="pair">'+side(a,"Current version",scale)+side(b,"Version under test",scale)+'</div><h3 class="subhead">What happened</h3>'+(steps?'<ol class="eventlist">'+steps+'</ol>':'<p class="hint">The test ended before the agent took a store action.</p>')+'<details><summary>Check each result</summary>'+(checks?'<table><thead><tr><th>Check</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody>'+checks+'</tbody></table>':'<p>Checks require a completed run.</p>')+'</details><details><summary>About this run</summary><p>'+esc(r.model?'Model used: '+r.model:'A repeatable simulation used fictional order data.')+'</p><p>'+esc(b.error||'The two versions started with the same order.')+'</p><p>Model calls for the new version: '+Number(b.usage.calls)+'.</p></details>'+(id?'<div class="links"><a href="/runs/'+id+'/report">Download technical report (JSON)</a><a href="/#'+id+'">Report link</a></div>':'');
+  $("report").innerHTML='<section class="verdict" data-state="'+r.verdict+'"><div><h3>'+title+'</h3><p>'+esc(summary)+'</p>'+fix+'</div></section><div class="pair">'+side(a,"Current version",scale)+side(b,"Version under test",scale)+'</div><h3 class="subhead">What happened</h3>'+(steps?'<ol class="eventlist">'+steps+'</ol>':'<p class="hint">The test ended before the agent took a store action.</p>')+'<details><summary>Check each result</summary>'+(checks?'<table><thead><tr><th>Check</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody>'+checks+'</tbody></table>':'<p>Checks require a completed run.</p>')+'</details><details><summary>About this run</summary><p>'+esc(r.model?'Model used: '+r.model:'A repeatable simulation used fictional order data.')+'</p><p>'+esc(b.error||'The two versions started with the same order.')+'</p><p>Model calls for the new version: '+Number(b.usage.calls)+'.</p></details>'+(id?'<div class="links"><a href="'+endpoint('/runs/'+id+'/report')+'">Download technical report (JSON)</a><a href="'+new URL('#'+id,document.baseURI)+'">Report link</a></div>':'');
   const button=document.getElementById("testFix");
   if(button)button.onclick=()=>{ $("scenario").value=r.spec.scenario;$("amount").value=(amount/100).toFixed(2);$("version").value="fixed";if($("mode")){$("mode").value=r.spec.mode;$("message").value=r.spec.message;$("mode").onchange()}$("form").requestSubmit() };
 }
 async function api(path,opt){
-  const res=await fetch(path,opt);const data=await res.json();if(!res.ok)throw Error(data.error||"Request failed");return data;
+  const res = await fetch(endpoint(path), {signal: AbortSignal.timeout(15000), ...opt});
+  if (!res.headers.get("content-type")?.includes("application/json")) {
+    throw Error("The service returned a web page instead of data. Check the deployment route and retry.");
+  }
+  const data = await res.json();
+  if (!res.ok) throw Error(data.error || "The service could not complete this request.");
+  return data;
 }
 let view=0;
 async function loadId(id,fresh){
@@ -75,28 +91,46 @@ async function loadId(id,fresh){
     $("status").textContent="Comparison "+d.state+" · attempt "+d.attempt;
     await new Promise(ok=>setTimeout(ok,900));
   }throw Error("Comparison is still processing. Reopen its permalink.");}
-  catch(e){$("status").textContent=e.message;$("source").textContent="Run unavailable";$("report").replaceChildren()}
+  catch(e){
+    if (current !== view) return;
+    $("status").textContent=e.message;$("source").textContent="Run unavailable";$("report").replaceChildren();
+  }
 }
 $("mode").onchange=()=>{const live=$("mode").value==="model";$("liveFields").hidden=!live;$("modeHint").textContent=live?"Sends synthetic input to the configured model provider.":"The fixture exercises tool calls and receipts using a repeatable script."};
 $("form").onsubmit=async e=>{
+  const current = ++view;
   e.preventDefault();$("run").disabled=true;$("status").textContent="Queueing comparison…";
   try{
     const headers={"Content-Type":"application/json","Idempotency-Key":crypto.randomUUID()};
     if($("mode").value==="model")headers.Authorization="Bearer "+$("token").value;
     $("report").textContent="Running both versions on the same order…";
     const d=await api("/runs",{method:"POST",headers,body:JSON.stringify({amount:Math.round(Number($("amount").value)*100),scenario:$("scenario").value,version:$("version").value,mode:$("mode").value,message:$("message").value})});
+    if (current !== view) return;
     history.replaceState(null,"","#"+d.id);await loadId(d.id,true);
-  }catch(err){$("status").textContent=err.message;$("report").textContent="The test could not finish. "+err.message}finally{$("run").disabled=false}
+  }catch(err){
+    if (current === view) {$("status").textContent=err.message;$("report").textContent="The test could not finish. "+err.message}
+  }finally{$("run").disabled=false}
 };
 async function init(){
+  const current = view;
   try{
     const cfg=await api("/api/config");
     if(cfg.model_ready){const opt=$("mode").options[1];opt.disabled=false;opt.textContent="Live model"}
+    if (current !== view) return;
     if(/^#[a-f0-9]{32}$/.test(location.hash)){$("overview").hidden=true;await loadId(location.hash.slice(1),false);return}
-    render(await api("/example"),null,"Saved fixture example");
-  }catch(e){$("status").textContent=e.message}
+    const example = await api("/example");
+    if (current === view) render(example,null,"Saved fixture example");
+  }catch(e){
+    if (current !== view) return;
+    $("status").textContent=e.message;
+    $("source").textContent="Service unavailable";
+    $("report").textContent="The refund service could not be reached. Recorded exchange reviews above remain available. Retry the comparison after the service recovers.";
+  }
 }
 init();
+window.addEventListener("hashchange",()=>{
+  if (/^#[a-f0-9]{32}$/.test(location.hash)) {tab(false);loadId(location.hash.slice(1),false)}
+});
 
 function connectServiceMetrics(){
   const panel=document.getElementById("liveOps");
@@ -106,7 +140,7 @@ function connectServiceMetrics(){
   button.onclick=async()=>{
     button.disabled=true;status.textContent="Reading the service…";
     try{
-      const response=await fetch("/api/metrics",{signal:AbortSignal.timeout(8000)});
+      const response=await fetch(endpoint("/api/metrics"),{signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error();
       const {states,verdicts,oldest_queue_seconds}=await response.json();
       status.textContent=[(states.queued||0)+" queued",(states.running||0)+" running",(states.done||0)+" completed",(verdicts.BLOCK||0)+" blocked","Oldest waiting job: "+oldest_queue_seconds+" s"].join(" · ");

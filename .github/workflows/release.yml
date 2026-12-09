@@ -24,21 +24,36 @@ jobs:
       CANDIDATE: ${{ inputs.candidate || 'fixed' }}
       MODE: ${{ inputs.mode || 'fixture' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - run: python -m unittest -v
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
       - name: Verify archived evidence and release decisions
-        run: node --test test-order-audit.cjs
+        run: node --test test-*.cjs
+      - name: Verify production HTTP behavior and restart persistence
+        run: |
+          python -m pip install waitress==3.0.2
+          python verify-quality.py
+      - name: Verify the refund workspace in a real browser
+        run: CHROME_PATH="$(command -v google-chrome)" node verify-workspace.cjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: quality-http-evidence
+          path: |
+            evidence/QUALITY-HTTP.json
+            evidence/PRODUCT-BROWSER.json
+            evidence/WORKSPACE-*.png
       - name: Evaluate candidate
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python gate.py --candidate "$CANDIDATE" --mode "$MODE" --output release-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: always()
         with:
           name: release-evidence
@@ -47,24 +62,30 @@ jobs:
     needs: evaluate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Boot gated image in ephemeral staging
         run: |
           docker build --build-arg BUILD_SHA="$GITHUB_SHA" -t replaydesk-staging .
-          docker run -d --name replaydesk -p 127.0.0.1:8765:8765 replaydesk-staging
+          export REPLAY_WORKSPACE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$REPLAY_WORKSPACE_TOKEN"
+          docker run -d --name replaydesk -e REPLAY_WORKSPACE_TOKEN -p 127.0.0.1:8765:8765 replaydesk-staging
           wait_for_service() {
             curl --silent --show-error --fail --retry 20 --retry-all-errors --retry-delay 1 \
               --max-time 3 --retry-max-time 45 --output /tmp/version.json http://127.0.0.1:8765/version
           }
           wait_for_service
           python -c 'import json,os; assert json.load(open("/tmp/version.json"))["build"] == os.environ["GITHUB_SHA"]'
-          python verify-deployment.py http://127.0.0.1:8765 --output stage-receipt.json
+          python verify-deployment.py http://127.0.0.1:8765 --workspace --output stage-receipt.json
           docker restart --timeout 2 replaydesk
           wait_for_service
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          from urllib.request import urlopen
+          from urllib.request import Request, build_opener, urlopen
+          from replaydesk_client import RefuseRedirects
           path = Path("stage-receipt.json")
           receipt = json.loads(path.read_text())
           for run in receipt["runs"]:
@@ -74,13 +95,19 @@ jobs:
               assert saved["report"]["verdict"] == run["verdict"]
               assert saved["report"]["candidate"]["total"] == run["settled_paise"]
               run["reopened_after_restart"] = True
+          review = receipt["workspace"]["review"]
+          request = Request(receipt["service"] + "/api/reviews/" + review["id"],
+                            headers={"Authorization": "Bearer " + os.environ["REPLAY_WORKSPACE_TOKEN"]})
+          with build_opener(RefuseRedirects()).open(request, timeout=5) as response:
+              assert json.load(response) == review
+          receipt["workspace"]["reopened_after_restart"] = True
           path.write_text(json.dumps(receipt, indent=2) + "\n")
           print("Both decisions and their settled totals survived a container restart.")
           PY
       - name: Show staging logs on failure
         if: failure()
         run: docker logs replaydesk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: staging-receipt
           path: stage-receipt.json

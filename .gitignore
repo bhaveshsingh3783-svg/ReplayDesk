@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .env
 release-report.json
+
+*.db
+*.db-wal
+*.db-shm

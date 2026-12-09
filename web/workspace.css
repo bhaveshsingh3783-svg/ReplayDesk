@@ -1,0 +1,312 @@
+:root {
+  color-scheme:light;
+  font-family:Inter,"Segoe UI",sans-serif;
+  color:#18332e;
+  background:#f5f6f2;
+  font-size:15px}
+
+* {
+  box-sizing:border-box}
+
+body {
+  margin:0}
+
+header,main,footer {
+  max-width:1320px;
+  margin:auto;
+  padding:24px 40px}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  border-bottom:1px solid #cad4ca}
+
+.brand {
+  font-size:24px;
+  font-weight:750;
+  letter-spacing:-1px}
+
+a {
+  color:inherit}
+
+header a {
+  text-decoration:none}
+
+nav {
+  display:flex;
+  gap:24px}
+
+.intro {
+  padding:36px 0}
+
+.eyebrow {
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#437466}
+
+h1 {
+  font-size:clamp(32px,4vw,52px);
+  line-height:1.08;
+  letter-spacing:-2px;
+  margin:16px 0}
+
+h2 {
+  font-size:18px;
+  margin:0 0 14px}
+
+#resultTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+h3 {
+  font-size:20px}
+
+.intro>p:last-child {
+  max-width:690px;
+  line-height:1.65;
+  color:#516760}
+
+.access {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:#e7ede6;
+  padding:16px;
+  border-radius:8px}
+
+label {
+  font-weight:650}
+
+label span {
+  display:block;
+  font-size:12px;
+  font-weight:400;
+  color:#516760}
+
+input {
+  font:inherit;
+  border:1px solid #aebdb1;
+  border-radius:5px;
+  padding:10px;
+  min-width:0}
+
+.access input {
+  flex:1}
+
+button,.upload {
+  cursor:pointer;
+  font:inherit;
+  border:1px solid #255445;
+  background:#255445;
+  color:white;
+  border-radius:5px;
+  padding:10px 14px;
+  font-weight:600}
+
+button:disabled {
+  opacity:.6;
+  cursor:wait}
+
+.secondary {
+  background:transparent;
+  color:#255445}
+
+.text {
+  border:0;
+  background:none;
+  color:#255445;
+  padding:0}
+
+.layout {
+  display:grid;
+  grid-template-columns:300px minmax(0,1fr);
+  gap:24px}
+
+.card {
+  background:#fff;
+  border:1px solid #d0d9cf;
+  border-radius:8px;
+  padding:24px;
+  margin-bottom:24px}
+
+.card p {
+  line-height:1.6;
+  color:#516760}
+
+.upload {
+  display:block;
+  margin:20px 0 12px}
+
+.upload input {
+  display:block;
+  font-size:12px;
+  width:100%;
+  padding:10px 0 0;
+  border:0}
+
+.small {
+  font-size:12px}
+
+.row {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:12px}
+
+.badge {
+  font-size:12px;
+  font-weight:700;
+  border-radius:4px;
+  background:#edf0eb;
+  padding:6px 10px}
+
+.BLOCK {
+  color:#962e22;
+  background:#fff0eb}
+
+.PASS {
+  color:#276143;
+  background:#e5f5e9}
+
+.HOLD {
+  color:#85601e;
+  background:#fff5d9}
+
+.empty {
+  padding:44px 12px;
+  max-width:550px}
+
+.metrics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin:24px 0}
+
+.metric {
+  background:#f4f6f1;
+  padding:16px;
+  border-radius:5px}
+
+.metric strong {
+  display:block;
+  font-size:26px;
+  margin-top:8px}
+
+.finding {
+  border-left:3px solid #b46840;
+  padding:4px 16px;
+  margin:18px 0}
+
+.finding h3 {
+  font-size:15px;
+  margin:0}
+
+.finding p {
+  margin:6px 0}
+
+.history-item {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#f4f6f1;
+  color:#18332e;
+  border:1px solid #d0d9cf;
+  margin:8px 0;
+  overflow-wrap:anywhere}
+
+.history-item small {
+  display:block;
+  margin-top:4px}
+
+.table-wrap {
+  overflow:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px}
+
+th,td {
+  padding:12px 8px;
+  border-bottom:1px solid #e2e8df;
+  text-align:left}
+
+td {
+  overflow-wrap:anywhere}
+
+#actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap}
+
+#actions[hidden] {
+  display:none}
+
+#status {
+  min-height:24px;
+  margin:16px 0;
+  color:#725020}
+
+#comparison {
+  margin-top:24px}
+
+.integration {
+  max-width:100%}
+
+.integration p {
+  max-width:900px}
+
+li {
+  margin:10px 0;
+  line-height:1.5}
+
+pre {
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#f4f6f1;
+  padding:16px;
+  font-size:12px}
+
+summary {
+  cursor:pointer;
+  margin-top:20px}
+
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
+  outline:3px solid #ca913b;
+  outline-offset:3px}
+
+footer {
+  font-size:12px;
+  color:#61776c}
+
+@media(max-width:760px) {
+  header,main,footer {
+  padding:20px}
+
+.layout {
+  grid-template-columns:1fr}
+
+.access {
+  align-items:stretch;
+  flex-direction:column}
+
+.card {
+  padding:20px}
+
+nav {
+  gap:12px;
+  font-size:13px}
+
+.intro {
+  padding-top:24px}
+
+.metrics {
+  grid-template-columns:1fr}
+
+h1 {
+  letter-spacing:-1px}
+
+}
