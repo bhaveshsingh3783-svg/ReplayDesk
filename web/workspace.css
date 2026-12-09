@@ -56,6 +56,11 @@ h2 {
   font-size:18px;
   margin:0 0 14px}
 
+#resultTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 h3 {
   font-size:20px}
 
