@@ -1,0 +1,102 @@
+{
+  "project": "integration-store",
+  "run_id": "sample-adapter-retry",
+  "report": {
+    "policy": "refund-ledger-v1",
+    "verdict": "BLOCK",
+    "currency": "INR",
+    "findings": [
+      {
+        "event_id": "e2",
+        "position": 2,
+        "order_id": "order",
+        "severity": "BLOCK",
+        "rule": "duplicate-operation",
+        "explanation": "One logical refund operation produced distinct settlement receipts. Reuse a stable provider idempotency key across retries."
+      },
+      {
+        "event_id": "e2",
+        "position": 2,
+        "order_id": "order",
+        "severity": "BLOCK",
+        "rule": "refund-limit",
+        "explanation": "Confirmed settlements exceed the authorized cumulative refund limit. Enforce the remaining limit before settlement."
+      }
+    ],
+    "settled_minor": 1200,
+    "excess_minor": 200,
+    "orders": [
+      {
+        "order_id": "order",
+        "limit_minor": 1000,
+        "eligible": true,
+        "settled_minor": 1200
+      }
+    ],
+    "events": [
+      {
+        "event_id": "e1",
+        "order_id": "order",
+        "operation_id": "op1",
+        "receipt_id": "r1",
+        "status": "succeeded",
+        "amount_minor": 600
+      },
+      {
+        "event_id": "e2",
+        "order_id": "order",
+        "operation_id": "op1",
+        "receipt_id": "r2",
+        "status": "succeeded",
+        "amount_minor": 600
+      }
+    ],
+    "coverage": "Declared orders and supplied receipts only. PASS establishes these ledger invariants."
+  },
+  "sandbox": {
+    "mode": "Sandbox policy replay",
+    "changes": [
+      {
+        "event_id": "e2",
+        "reason": "Stable operation key suppressed a second settlement.",
+        "amount_minor": 600
+      }
+    ],
+    "result": {
+      "policy": "refund-ledger-v1",
+      "verdict": "PASS",
+      "currency": "INR",
+      "findings": [],
+      "settled_minor": 600,
+      "excess_minor": 0,
+      "orders": [
+        {
+          "order_id": "order",
+          "limit_minor": 1000,
+          "eligible": true,
+          "settled_minor": 600
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e1",
+          "order_id": "order",
+          "operation_id": "op1",
+          "receipt_id": "r1",
+          "status": "succeeded",
+          "amount_minor": 600
+        },
+        {
+          "event_id": "e2",
+          "order_id": "order",
+          "operation_id": "op1",
+          "receipt_id": null,
+          "status": "blocked",
+          "amount_minor": 600
+        }
+      ],
+      "coverage": "Declared orders and supplied receipts only. PASS establishes these ledger invariants."
+    },
+    "boundary": "Re-evaluates recorded settlements under adapter guards. External systems and the agent are never executed. Historical money movement remains unchanged."
+  }
+}
