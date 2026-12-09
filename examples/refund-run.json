@@ -1,0 +1,32 @@
+{
+  "schema": "replaydesk.refunds.v1",
+  "project": "integration-store",
+  "run_id": "sample-adapter-retry",
+  "currency": "INR",
+  "complete": true,
+  "orders": [
+    {
+      "order_id": "order",
+      "limit_minor": 1000,
+      "eligible": true
+    }
+  ],
+  "events": [
+    {
+      "event_id": "e1",
+      "order_id": "order",
+      "operation_id": "op1",
+      "receipt_id": "r1",
+      "amount_minor": 600,
+      "status": "succeeded"
+    },
+    {
+      "event_id": "e2",
+      "order_id": "order",
+      "operation_id": "op1",
+      "receipt_id": "r2",
+      "amount_minor": 600,
+      "status": "succeeded"
+    }
+  ]
+}
