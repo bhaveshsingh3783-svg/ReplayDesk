@@ -11,9 +11,9 @@ Recorded December 9, 2026. This follows the baseline in QUALITY-BASELINE.json an
 | Persistence | Durable lab queue and reports | Imported reviews persist in SQLite. Concurrent identical uploads produce one review, changed evidence conflicts, and restart retains the report. |
 | Access | Lab operator token and synthetic public reports | Every private review route checks the workspace token. Local fallback validates listener, peer address and Host. Client refuses credential-bearing remote HTTP and redirects. |
 | Operations | Worker-aware health and restart tests | Health also checks the review table. Backup creates an integrity-checked snapshot and is tested through the restored review API. |
-| Capacity | No imported-ledger capacity measurement | Five actual HTTP imports of 5,000 events each, producing 14,999 findings per report. Median local latency 599.255 ms in the recorded run. |
+| Capacity | No imported-ledger capacity measurement | Five actual HTTP imports of 5,000 events each, producing 14,999 findings per report. Median local latency 178.426 ms in the recorded run. |
 
-The capacity input was 652,989 bytes. Individual observed latencies were 424.152, 447.014, 704.092, 599.255 and 651.036 ms. This is a bounded local workload measurement. There is no before/after speed claim and no production throughput claim.
+The capacity input was 592,972 bytes. Individual observed latencies were 172.577, 174.604, 179.32, 178.746 and 178.426 ms. This is a bounded local workload measurement. There is no before/after speed claim and no production throughput claim.
 
 ## Gates and corrections
 
@@ -21,7 +21,7 @@ Research and alternative comparison favored an explicit receipt contract and det
 
 Critical review found three additional weaknesses during this implementation. A repeated observation could reintroduce a receipt suppressed by sandbox policy, so replay now retains the suppressed state. A local-only authorization check needed Host validation, so untrusted Host values now fail. The first backup test exposed an unclosed SQLite connection on Windows, so both connections now close explicitly. Regression tests cover each correction.
 
-PRODUCT-TESTS.txt records 29 passing Python tests and 11 passing JavaScript tests. The latter include 60 browser/server fixture comparisons. QUALITY-HTTP.json records Waitress 3.0.2, real import/client calls, maximum-record imports, response security checks, 16 concurrent retries creating one lab job, and reports surviving a process restart. All data used for these checks is synthetic. No paid model calls occurred.
+PRODUCT-TESTS.txt records 30 passing Python tests and 14 passing JavaScript tests after the independent review corrections. The latter include 60 browser/server fixture comparisons. QUALITY-HTTP.json records Waitress 3.0.2, real import/client calls, maximum-record imports, response security checks, 16 concurrent retries creating one lab job, and reports surviving a process restart. All data used for these checks is synthetic. No paid model calls occurred.
 
 PRODUCT-BROWSER.json records an executed Edge browser run covering missing and invalid tokens, valid connection, the sample, a real JSON file input, malformed input, readable amounts, timeline, sandbox, downloaded evidence, history and reconnect. Screenshots cover 375, 768 and 1,440 pixels with no page overflow. Later repeated browser runs stalled during navigation to localhost before receiving an HTTP response. The cause remains unverified. The same browser test subsequently passed on a clean GitHub-hosted runner. The local Windows navigation failure remains recorded, and the hosted run establishes a separate successful execution of the full workflow.
 
@@ -33,7 +33,7 @@ PRODUCT-BROWSER.json records an executed Edge browser run covering missing and i
 4. Competitive review found that established tools already offer tracing, code evaluation and CI gates. The proposed advantage is the focused refund investigation workflow. User adoption and superior outcomes remain unproven.
 5. Deployment review rechecked Infriqa on December 9. INFRIQA-STATUS.txt shows Not deployed and no endpoint. INFRIQA-STUDIO.txt shows Preview pending, readiness 45 percent and four inferred model environment fields blocking ship. Those fields are optional for the deterministic product. Support resolution remains unverified.
 6. Submission review updated the overview and retained the official final deadline of December 20 at 11:59 PM IST. Eligibility after the separate December 8 milestone, persistent deployment and the final cloud walkthrough remain open.
-7. Independent final judging remains incomplete. The earlier independent reviewer found a packaging defect, then stopped at a usage limit. This report is an author assessment supported by executable evidence.
+7. CodeRabbit independently reviewed 40 changed files at commit 6ab70a9 and reported eight minor findings with low merge risk. The corrections and added regressions are listed below. An independent hackathon judging assessment remains unavailable. The scores below are an author assessment supported by executable evidence.
 
 ## Provisional scoring under the existing rubric
 
@@ -62,3 +62,24 @@ The Docker CLI is installed, but its local Linux engine was unavailable during t
 GitHub run 48270766497 succeeded for commit 7646e0e9215f5a910cd6435825447c7125dde336. The evaluate job completed in 24 seconds and container staging in 19 seconds. The browser step completed in 11 seconds. The run produced quality-http-evidence, release-evidence and staging-receipt artifacts. The quality artifact includes responsive screenshots generated on the runner. [Executed pipeline](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
 
 The 40 transferred text files were fetched from the remote branch and compared with the local reviewed files. The only initial difference was an added final newline in the historical test log. The local log was normalized to match. The first hosted run reported deprecated Node 20 action runtimes. The workflow was updated to verified v7 action commits with checkout credential persistence disabled. The updated workflow passed both jobs in run 48272051106 for commit 6ab70a91d7cb1e3385820c1c79825ceff5a075d9. A subsequent exact comparison found all 40 text files equal after line-ending normalization.
+
+## Independent review corrections
+
+CodeRabbit review 6257764228 identified eight actionable issues. The review covered commit 6ab70a9. The corrections passed hosted push run 48275248993 and pull-request run 48275263504. All eight review conversations were resolved after verification. [Independent review](https://github.com/bhaveshsingh3783-svg/ReplayDesk/pull/1#pullrequestreview-6257764228)
+
+| Finding | Correction and verification |
+|---|---|
+| Reload evidence omitted displayed report checks | Browser assertions now check the cleared title, verdict, table, comparison and action visibility. |
+| Capacity prose used samples from another run | The report now reads the sample values and median from the current executed HTTP receipt. |
+| Backup instructions could select the local database for a Docker deployment | The guide explicitly selects the host-mounted production database with --source and distinguishes container-relative paths. |
+| Client JSON expansion exceeded the supported upload size | Compact encoding preserves a near-limit 5,000-event export. A regression checks the exact request bytes. |
+| Browser currency test assumed a locale | The expected currency text is derived from the browser's active Intl locale. |
+| Late initialization could overwrite a selected report | View-generation checks preserve newer results across late success and failure. Regression exercises both. |
+| History navigation issued duplicate requests | Changed hashes use the hash-change path, while reselecting the current hash loads directly. A regression checks one load per selection. Stale request failures are also ignored and tested. |
+| Maximum-length identifiers overflowed the result heading | The heading permits flex shrinking and arbitrary wrapping. The real-browser gate imports 80-character project and run IDs at 375 pixels. |
+
+The deployment probe now checks token rejection, authenticated import, idempotent retries, saved report equality and sandbox output. A local authenticated service passed that probe and retained the review after a restart. The container CI gate repeats the same workflow and reopens the private review after restarting the actual image. Tokens are excluded from receipts.
+
+The expanded pipeline passed for 0fcee9eabe9a9536be842c4b6ae1da14c2fde3ff in 56 seconds, with a separate pull-request merge-candidate run passing in 41 seconds. It includes maximum-length mobile IDs, complete private-view reset assertions, and authenticated imported-review persistence across the Docker restart. [Expanded verification](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48275248993)
+
+Infriqa access diagnosis found that the apparent READY preview was a degraded overview with an empty repository. GitHub confirmed the approved Infriqa App installation for ReplayDesk only, and the Infriqa picker subsequently listed the repository and opened its source editor. A fresh runtime build remains to be verified after main is updated.
