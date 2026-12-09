@@ -24,6 +24,6 @@ class ReplayDesk:
         headers = {"Content-Type": "application/json"}
         if self.token:
             headers["Authorization"] = "Bearer " + self.token
-        request = Request(self.base_url + "/api/reviews", data=json.dumps(evidence).encode(), headers=headers)
+        request = Request(self.base_url + "/api/reviews", data=json.dumps(evidence, separators=(",", ":")).encode(), headers=headers)
         with build_opener(RefuseRedirects()).open(request, timeout=20) as response:
             return json.load(response)
