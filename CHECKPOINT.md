@@ -1,34 +1,27 @@
 # ReplayDesk execution checkpoint
 
-Updated December 9, 2026. Work continues in the preview-path-fix checkout.
+Updated December 9, 2026. Work continues in work/preview-path-fix.
 
-## Implemented
+## Implemented and verified
 
-Refund ledger validator, evaluator, counterfactual safeguards, persistent authenticated review API, responsive import/history/export workspace, Python integration client, CI command, consistent SQLite backup and actual HTTP/browser verification harnesses. Earlier queue, evidence preservation, health and standalone packaging fixes remain included.
+Persistent authenticated refund reviews, normalized import, readable investigation and sandbox results, export, Python client, CLI gate, consistent backup, worker-aware health and idempotent storage. Independent CodeRabbit review 6257764228 examined 40 changed files and raised eight minor issues. Each was corrected. Regression checks cover large compact JSON requests, stale initialization and request races, single history loads, long mobile IDs and clearing private displayed data on reload. Backup instructions now select the deployed database explicitly.
 
-## Executed evidence
+30 Python tests and 14 Node tests pass. Actual HTTP tests pass. GitHub run 48275248993 passed the expanded real-browser and Docker pipeline for 0fcee9eabe9a9536be842c4b6ae1da14c2fde3ff in 56 seconds. Pull-request run 48275263504 passed in 41 seconds. Docker staging includes authenticated import, idempotency, sandbox comparison and saved-review equality after restart. The eight review threads are resolved. Local Windows browser navigation still sometimes stalls before an HTTP response. Hosted Chrome executes the strengthened workflow successfully.
 
-Read evidence/PRODUCT-REVIEW.md, evidence/PRODUCT-TESTS.txt, evidence/QUALITY-HTTP.json and evidence/PRODUCT-BROWSER.json. There are 29 passing Python tests and 11 passing JavaScript tests. The browser passed once against the backend, then repeated runs stalled at localhost navigation. Investigate that repeatability issue. The maximum supported 5,000-event import was exercised five times.
+## Publication
 
-## Current external state
+Origin is https://github.com/bhaveshsingh3783-svg/ReplayDesk.git. Review branch is refund-workspace-verified. Pull request 1 is open and awaits merge after these evidence updates. The GitHub browser editor works. Git fetch works. CLI publishing authentication is unavailable. File uploads and artifact downloads through the browser repeatedly lose the connection. Use the visible text editor for publishing. Never suggest the declined ChatGPT GitHub plugin.
 
-GitHub main remains a001b611916c52b1d3b4a0b4b4dda774bf2a2b25. The browser is signed in as the repository owner. The GitHub plugin is uninstalled. Default Git Credential Manager fails to enumerate the Windows credential vault. A device-login attempt with a separate DPAPI-encrypted temporary store produced no challenge and was cancelled. The user asked to open GitHub, and the existing browser session was confirmed signed in. The user declined the GitHub plugin. Continue with the authenticated browser or available Git capabilities, and do not suggest that plugin again. Never print credentials or commit that store.
+All 40 transferred text files previously matched the local source after line-ending normalization. Repeat that comparison after final evidence publishing, merge PR 1, then fetch and verify main and its CI. Screenshots are available locally and generated in CI artifacts.
 
-Infriqa application ReplayDesk-315309a8 remains Not deployed. Studio session 0a990b83 shows readiness 45 percent and Preview pending. See the captured status text. The inferred required model fields are optional in the application. Existing ticket tkt-0c9a3a71a87a has no verified resolution. No hosting charge is authorized.
+## Infriqa access and deployment
 
-Docker Desktop was started to investigate the local engine, but the daemon has not become available. Confirm its state before claiming the image was built.
+Application ReplayDesk-315309a8 and Studio session 0a990b83 remain the targets. A READY preview opened a degraded overview showing an empty repository and no runnable unit. The repository picker confirmed no GitHub App connection. The user explicitly approved the Infriqa App for ReplayDesk only, including its requested code, pull-request, secrets and workflow access. GitHub email verification succeeded. Installation 190810325 returned success. Infriqa now lists one connected repository and its source editor opens.
 
-## Next authorized work
+The existing preview is stale. After merging, refresh the repository analysis and rebuild the actual Python Docker service. Verify a working /workspace, /version, /health and authenticated review flow. Studio still inferred optional model environment fields as deployment requirements. A workspace token and persistent /data volume are needed for the private hosted workspace. Never invent provider credentials or purchase hosting. Creating or entering a new authentication credential in the browser requires a user handoff. Existing support ticket tkt-0c9a3a71a87a has no verified resolution.
 
-Finish publishing through authenticated Git or the existing owner browser session. Verify the exact remote commit and CI. Reproduce the browser navigation failure and distinguish browser-environment failure from app failure. Build the image if Docker becomes available. Reconcile Infriqa runtime, optional environment settings and persistent storage without inventing credentials. Verify a hosted import, comparison, restart and exported report. Update the final walkthrough and submission evidence only after those checks.
+## Remaining submission requirements
 
-The final Unstop deadline is December 20, 2026 at 11:59 PM IST. The separate organizer milestone was December 8. Current eligibility requires organizer confirmation. No final submission has been performed.
+Verify persistent Infriqa deployment, actual model/adapter integration, operational cost and performance evidence, an independent first-time user's experience, and the final cloud walkthrough. Current provisional author assessment is 70/100 with explicit deductions in evidence/PRODUCT-REVIEW.md. CodeRabbit's low merge-risk assessment is a technical review, and an independent hackathon score remains unavailable.
 
-A fresh GitHub browser upload failed again on December 9 with a lost browser connection. A subsequent attempt to open the text editor failed before navigation because that browser session had no available route. No new remote commit was confirmed.
-
-
-## Publishing recovery
-
-The browser connection recovered after resetting its session. File uploads still fail, but the GitHub text editor works. The branch refund-workspace-verified now contains all 40 changed text files from the reviewed version. Fetch-and-compare verified their normalized contents, with one trailing-newline difference in a historical log normalized locally. Three local screenshots are available in the checkout. New screenshots are generated and attached as CI artifacts.
-
-GitHub run 48270766497 passed evaluate and stage for 7646e0e9215f5a910cd6435825447c7125dde336, including the real browser workflow and Docker build/restart checks. Action deprecation warnings are being corrected by pinning verified current v7 action commits. Publish that workflow and the updated reports, wait for its CI, then merge the reviewed branch and verify main. Infriqa remains undeployed.
+The verified official final deadline is December 20, 2026 at 11:59 PM IST. The organizer's separate progress milestone was December 8. Continued eligibility needs organizer confirmation. Final Unstop submission has not been performed.
