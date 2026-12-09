@@ -87,7 +87,7 @@ def main():
                 assert capacity["report"]["settled_minor"] == 5000
                 assert len(capacity["report"]["findings"]) == 14999
             receipt["capacity"] = {"events_per_export": 5000, "findings_per_report": 14999,
-                                   "request_bytes": len(json.dumps(large).encode()),
+                                   "request_bytes": len(json.dumps(large, separators=(",", ":")).encode()),
                                    "http_latency_ms": samples, "median_ms": statistics.median(samples),
                                    "scope": "Five sequential local imports at maximum event count. Synthetic worst-case findings. No production throughput claim."}
             security = []
