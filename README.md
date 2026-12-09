@@ -16,12 +16,12 @@ The included synthetic example intentionally exits 1 with BLOCK. PASS exits 0 an
 
 ## Existing public sample lab
 
-The public static lab below contains the earlier version. The new private workspace requires the Python service. Remote publication of these changes remains pending.
+The public static lab runs entirely in the browser. The private workspace requires the Python service. The complete refund workspace passed the hosted regression, real-browser and container-staging pipeline on the review branch. [Hosted verification](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
 
 
 [Open the live demo](https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html) · [Watch the walkthrough](evidence/ReplayDesk-Walkthrough.mp4) · [Inspect the passing CI run](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/46257456724)
 
-The December 9 quality review and current limitations are recorded in [QUALITY-REVIEW.md](evidence/QUALITY-REVIEW.md). Reproduce the isolated HTTP, concurrency and restart checks with `python verify-quality.py`.
+The December 9 baseline review is recorded in [QUALITY-REVIEW.md](evidence/QUALITY-REVIEW.md), with product improvements and hosted verification in [PRODUCT-REVIEW.md](evidence/PRODUCT-REVIEW.md). Reproduce the isolated HTTP, concurrency and restart checks with `python verify-quality.py`.
 
 ## Try it in one minute
 
