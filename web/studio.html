@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ReplayDesk · Refund tests</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+<header><a class="brand" href="studio"><span aria-hidden="true">↻</span> ReplayDesk</a>
+  <nav><a href="workspace">Legacy ledger</a><a href="./">Sample lab</a><button id="audit">Audit log</button></nav>
+</header>
+<main>
+  <section class="heading"><div><p class="kicker">Refund assurance</p><h1>Test a refund before release</h1>
+    <p>Run an isolated test or inspect a ledger. No payment service is connected.</p></div>
+    <form id="access"><label>Workspace token<input type="password" id="token" autocomplete="off" placeholder="For hosted access"></label><button>Connect</button></form>
+  </section>
+  <p role="status" id="status" aria-live="polite">Connecting…</p>
+  <div class="grid">
+    <aside>
+      <section><h2>Test cases</h2><div class="row"><button id="newCase">New case</button><button id="example">Load example</button></div>
+        <div id="cases" class="list"></div></section>
+      <section><h2>Recent runs</h2><p>Open a result to inspect or compare it.</p><div class="list" id="runs"></div></section>
+      <section><h2>Monitored transactions</h2><p id="incidentCount">Refresh to check for incidents.</p>
+        <button id="refresh">Refresh</button><div class="list" id="incidents"></div></section>
+    </aside>
+    <div class="content">
+      <section class="card">
+        <div class="row space"><h2 id="caseTitle">New refund test</h2><span id="revision">Unsaved</span></div>
+        <form id="editor" autocomplete="off">
+          <div class="fields" id="orderFields"></div>
+          <fieldset><legend>Refund policy</legend><div class="fields" id="moneyFields"></div>
+            <div id="flags"></div><p>The minimum is due only when eligibility, approval and window rules permit payment.</p></fieldset>
+          <details id="details"><summary>Customer, instructions and operating limits</summary><div class="fields" id="options"></div>
+            <p>Use synthetic text and anonymous IDs. The reference agent follows the numeric request. Your external agent or local Qwen can interpret instructions.</p></details>
+          <fieldset><legend>Test conditions</legend><div class="fields" id="conditions"></div>
+            <p>Parallel calls use a deterministic interleaving. Each trial starts with a clean ledger.</p></fieldset>
+          <div class="row"><button class="primary" id="execute" type="submit">Run reference test</button>
+            <button id="save" type="button">Save version</button><button type="button" id="duplicate">Duplicate</button>
+            <button id="download" type="button">Export case</button><button id="archive" type="button">Archive</button></div>
+        </form>
+      </section>
+      <section class="card" id="imports"><h2>Connect an agent</h2>
+        <p>Import a saved test, an execution from the Python runner, or a reconciled ledger. Choose monitoring only for incremental records from the same transaction.</p>
+        <div class="row"><label class="upload">Import JSON<input id="upload" type="file" accept=".json,application/json"></label>
+          <label class="check"><input id="monitor" type="checkbox"> Read-only monitoring</label>
+          <button id="template">Ledger template</button></div>
+        <details><summary>Run your agent outside ReplayDesk</summary>
+          <p>Export a case, then run the Python adapter with your own decision function in a test environment. Use the CLI for the installed local Qwen model.</p>
+          <pre>python run_case.py case.json --agent qwen --output capture.json</pre>
+          <p>Import the finished capture here. For transaction monitoring, send the complete initial balance and only subsequent receipt observations. Use one project and transaction ID across sessions. No live banking credentials are needed.</p></details>
+      </section>
+      <section class="card" id="result" tabindex="-1"><h2>Execution evidence</h2><p>Your first result will show the settled amount, unpaid obligation, receipt timeline and release decision.</p></section>
+    </div>
+  </div>
+  <dialog id="modal"><form method="dialog"><button>Close</button></form><h2>Activity history</h2><div id="log"></div></dialog>
+</main>
+</body></html>
