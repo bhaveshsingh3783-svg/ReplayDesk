@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 from refund_review import analyze, normalize, replay
+from assurance import strict_json
 
 
 def main():
@@ -15,7 +16,7 @@ def main():
     args = parser.parse_args()
     if args.input.stat().st_size > 1048576:
         raise ValueError("Use an export up to 1 MB.")
-    data = normalize(json.loads(args.input.read_text(encoding="utf8")))
+    data = normalize(strict_json(args.input.read_bytes()))
     result = dict(project=data["project"], run_id=data["run_id"], report=analyze(data))
     if args.server:
         from replaydesk_client import ReplayDesk
