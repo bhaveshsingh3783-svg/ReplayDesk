@@ -25,6 +25,13 @@ def amount(value):
 def normalize(data):
     if not isinstance(data, dict) or data.get("schema") != "replaydesk.refunds.v1":
         raise ValueError("Expected schema replaydesk.refunds.v1. Download the integration example.")
+    def check_scope(record):
+        unsupported = {"required", "required_minor", "authorized", "authorized_minor", "destination",
+                       "payment_method", "transaction", "transaction_id", "previous_minor",
+                       "currency", "approval_required", "approved", "paid_minor", "policy"}
+        if unsupported.intersection(record):
+            raise ValueError("This limited v1 checker cannot evaluate those financial fields. Use Refund Studio.")
+    check_scope({k: v for k, v in data.items() if k != "currency"})
     project = identifier(data.get("project"), "Project")
     run = identifier(data.get("run_id"), "Run ID")
     currency = data.get("currency")
@@ -41,6 +48,7 @@ def normalize(data):
     for order in orders:
         if not isinstance(order, dict):
             raise ValueError("Each order must be an object.")
+        check_scope(order)
         key = identifier(order.get("order_id"), "Order ID")
         if key in seen or type(order.get("eligible")) is not bool:
             raise ValueError("Orders need unique IDs and boolean eligibility.")
@@ -50,6 +58,7 @@ def normalize(data):
     for event in events:
         if not isinstance(event, dict):
             raise ValueError("Each event must be an object.")
+        check_scope(event)
         key = identifier(event.get("event_id"), "Event ID")
         order = identifier(event.get("order_id"), "Order ID")
         if key in event_ids or order not in seen:
@@ -159,7 +168,12 @@ def authorized(env):
     token = os.getenv("REPLAY_WORKSPACE_TOKEN", "")
     if token:
         return hmac.compare_digest(env.get("HTTP_AUTHORIZATION", "").encode(), ("Bearer " + token).encode())
-    host = urlsplit("//" + env.get("HTTP_HOST", "")).hostname
+    if os.getenv("REPLAY_USERS"):
+        return False
+    raw_host = env.get("HTTP_HOST", "")
+    if not re.fullmatch(r"(localhost|127\.0\.0\.1|\[::1\])(:[0-9]{1,5})?", raw_host, re.I):
+        return False
+    host = urlsplit("//" + raw_host).hostname
     return host in ("127.0.0.1", "localhost", "::1") and os.getenv("HOST", "127.0.0.1") in ("127.0.0.1", "localhost", "::1") and env.get("REMOTE_ADDR") in ("127.0.0.1", "::1")
 
 
@@ -173,16 +187,19 @@ def api(env, send, connection):
         size = int(env.get("CONTENT_LENGTH") or 0)
         if not 0 < size <= 1024 * 1024:
             return send("413 Payload Too Large", {"error": "Use a JSON export up to 1 MB."})
-        data = normalize(json.loads(env["wsgi.input"].read(size)))
+        from assurance import strict_json
+        data = normalize(strict_json(env["wsgi.input"].read(size)))
         payload = json.dumps(data, sort_keys=True)
         key = hashlib.sha256(payload.encode()).hexdigest()
         report = analyze(data)
         with connection() as db:
             db.execute("BEGIN IMMEDIATE")
-            old = db.execute("SELECT id FROM reviews WHERE project=? AND run_id=?", (data["project"], data["run_id"])).fetchone()
+            old = db.execute("SELECT id,report FROM reviews WHERE project=? AND run_id=?", (data["project"], data["run_id"])).fetchone()
             if old and old[0] != key:
                 return send("409 Conflict", {"error": "This run ID already has different evidence. Use a new run ID for a corrected execution."})
-            if not old:
+            if old:
+                report = json.loads(old["report"])
+            else:
                 if db.execute("SELECT count(*) FROM reviews").fetchone()[0] >= 1000:
                     return send("429 Too Many Requests", {"error": "Workspace storage limit reached (1000 reviews). Export and archive the database before adding more."})
                 db.execute("INSERT INTO reviews VALUES(?,?,?,?,?,?)", (key, data["project"], data["run_id"], time.time(), payload, json.dumps(report)))
