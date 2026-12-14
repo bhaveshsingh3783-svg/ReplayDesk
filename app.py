@@ -15,6 +15,7 @@ from socketserver import ThreadingMixIn
 from wsgiref.simple_server import WSGIServer, make_server
 import engine
 import refund_review
+import studio
 
 ROOT = Path(__file__).parent
 DB = Path(os.getenv("REPLAY_DB", str(ROOT / "data" / "replaydesk.db")))
@@ -42,6 +43,7 @@ def initialize():
         db.execute("CREATE TABLE IF NOT EXISTS audit(id TEXT, at REAL, event TEXT)")
         refund_review.initialize(db)
         db.execute("CREATE TABLE IF NOT EXISTS quota(day TEXT, actor TEXT, n INTEGER, PRIMARY KEY(day,actor))")
+        studio.initialize(db)
 
 def audit(db, rid, event):
     db.execute("INSERT INTO audit VALUES(?,?,?)",(rid,time.time(),event))
@@ -131,6 +133,13 @@ def application(env,start):
         return [raw]
     path,method = env["PATH_INFO"],env["REQUEST_METHOD"]
     try:
+        if path.startswith("/api/studio/"):
+            return studio.api(env, send, connection)
+        if method == "GET" and path in ("/studio", "/studio.js", "/studio.css"):
+            file, mime = {"/studio": ("studio.html", "text/html; charset=utf-8"),
+                          "/studio.js": ("studio.js", "text/javascript; charset=utf-8"),
+                          "/studio.css": ("studio.css", "text/css; charset=utf-8")}[path]
+            return send("200 OK", (ROOT / "web" / file).read_bytes(), mime)
         if path.startswith("/api/reviews"):
             return refund_review.api(env, send, connection)
         if method == "GET" and path in ("/workspace", "/workspace.js", "/workspace.css"):
@@ -149,6 +158,7 @@ def application(env,start):
                 with connection() as db:
                     db.execute("SELECT id FROM runs LIMIT 1").fetchone()
                     db.execute("SELECT id FROM reviews LIMIT 1").fetchone()
+                    db.execute("SELECT id FROM studio_runs LIMIT 1").fetchone()
             except sqlite3.Error:
                 return send("503 Service Unavailable", {"build": engine.BUILD, "status": "database unavailable"})
             age = time.monotonic() - WORKER_HEARTBEAT
