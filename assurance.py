@@ -35,7 +35,12 @@ def strict_json(raw):
     def invalid(_):
         raise ValueError("Non-finite numbers are unsupported.")
     try:
-        return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+        if isinstance(raw, bytes):
+            raw = raw.decode("utf-8")
+        result = json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+        # Reject overflowing exponents and unpaired UTF-16 surrogates before storage.
+        json.dumps(result, allow_nan=False, ensure_ascii=False).encode("utf-8")
+        return result
     except (RecursionError, UnicodeError, json.JSONDecodeError):
         raise ValueError("Use valid UTF-8 JSON with shallow records.") from None
 
@@ -191,11 +196,12 @@ def assess(case, events, complete, elapsed_ms=None):
     if not case["allow_partial"] and 0 < valid < p["balance"] and complete and not any(f["severity"] == "HOLD" for f in findings):
         flag("partial", "Only a full refund of the remaining balance is permitted.")
         unauthorized += valid
-        valid = 0
+        # A policy breach does not undo money delivered to the right customer.
     if settled > p["cap"]:
         flag("over-limit", "Net settlement exceeds the effective authorization. Check prior refunds.")
     credited = min(valid, p["cap"])
-    unauthorized = max(unauthorized + max(0, valid - p["cap"]), settled - p["cap"])
+    excess = max(0, valid - p["cap"])
+    unauthorized = min(settled, max(unauthorized + excess, settled - p["cap"]))
     uncertain = any(f["severity"] == "HOLD" for f in findings)
     outstanding = None if uncertain else max(0, p["due"] - credited)
     if outstanding:
