@@ -27,7 +27,8 @@ def main():
         base = f"http://127.0.0.1:{port}"
         environment = dict(os.environ, HOST="127.0.0.1", PORT=str(port),
                            REPLAY_DB=str(Path(temporary) / "runs.db"),
-                           OPENAI_API_KEY="", REPLAY_OPERATOR_TOKEN="", REPLAY_WORKSPACE_TOKEN="", BUILD_SHA="quality-review-local")
+                           OPENAI_API_KEY="", REPLAY_OPERATOR_TOKEN="", REPLAY_WORKSPACE_TOKEN="", REPLAY_USERS="",
+                           BUILD_SHA="quality-review-local")
         process = None
 
         def call(path, data=None, headers=None):
@@ -61,6 +62,34 @@ def main():
         try:
             process = start()
             receipt = runpy.run_path(str(ROOT / "verify-deployment.py"))["verify"](base)
+            assert call("/studio")[0] == 200
+            assert call("/api/studio/index", headers={"Host": "untrusted.example"})[0] == 403
+            captures = json.loads((ROOT / "evidence/model-regression.json").read_text())
+            studio = []
+            for capture, expected in zip(captures, ["BLOCK", "BLOCK", "PASS", "PASS"], strict=True):
+                payload = dict(case=capture["case"], run_id=capture["id"], capture=capture)
+                status, _, raw = call("/api/studio/capture", json.dumps(payload).encode(), {"Content-Type": "application/json"})
+                saved = json.loads(raw)
+                assert status == 200 and saved["summary"]["verdict"] == expected, saved
+                assert saved["summary"] == capture["summary"]
+                for actual, original in zip(saved["trials"], capture["trials"], strict=True):
+                    for key in ("timeline", "events", "usage", "complete"):
+                        assert actual[key] == original[key]
+                    for key in ("verdict", "settled", "credited", "outstanding", "unauthorized"):
+                        assert actual["report"][key] == original["report"][key]
+                studio.append(dict(id=saved["id"], checksum=saved["checksum"], verdict=expected))
+            receipt["studio"] = studio
+            receipts = []
+            for index in range(40):
+                adapter = "fresh" if index % 2 else "stable"
+                payload = dict(case=dict(captures[1]["case"], repeat=1, min_trials=1),
+                               run_id="local-" + str(index), adapter=adapter)
+                started = time.perf_counter()
+                status, _, raw = call("/api/studio/simulate", json.dumps(payload).encode(), {"Content-Type": "application/json"})
+                receipts.append(round((time.perf_counter()-started)*1000, 3))
+                assert status == 200 and json.loads(raw)["summary"]["verdict"] == ("BLOCK" if index % 2 else "PASS")
+            receipt["studio_local_ms"] = dict(samples=receipts, median=statistics.median(receipts),
+                                              p95=sorted(receipts)[37], scope="40 sequential reference trials over HTTP")
             imported = json.loads((ROOT / "examples" / "refund-run.json").read_text())
             client = ReplayDesk(base)
             reviewed = client.submit(imported)
@@ -108,7 +137,8 @@ def main():
             assert headers["X-Content-Type-Options"] == "nosniff"
             assert "frame-ancestors 'none'" in headers["Content-Security-Policy"]
             assets = {}
-            for name in ("app.js", "style.css", "order-audit.js", "published-cases.js", "case-desk.js", "workspace.js", "workspace.css"):
+            for name in ("app.js", "style.css", "order-audit.js", "published-cases.js", "case-desk.js",
+                         "workspace.js", "workspace.css", "studio.js", "studio.css"):
                 status, headers, body = call("/" + name)
                 assert status == 200 and "text/html" not in headers["Content-Type"]
                 assert body == (ROOT / "web" / name).read_bytes()
@@ -135,6 +165,10 @@ def main():
             status, _, body = call("/api/reviews/" + reviewed["id"])
             assert status == 200 and json.loads(body) == reviewed
             receipt["imported_ledger"]["survived_restart"] = True
+            for capture in studio:
+                status, _, body = call("/api/studio/export/" + capture["id"])
+                assert status == 200 and json.loads(body)["checksum"] == capture["checksum"]
+                capture["survived_restart"] = True
             for run in receipt["runs"]:
                 status, _, body = call("/runs/" + run["run_id"])
                 saved = json.loads(body)
