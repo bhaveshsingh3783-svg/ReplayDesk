@@ -1,0 +1,13 @@
+{
+  "project": "north-shop", "order": "ord-389", "transaction": "charge-389",
+  "operation": "return-1", "customer": "buyer-17", "product": "item-53",
+  "destination": "original-card", "currency": "INR",
+  "paid": "10000.00", "previous": "1250", "required": "2000.00",
+  "authorized": "2000.00", "requested": "2000.00",
+  "eligible": true, "allow_partial": true, "allow_split": true,
+  "approval_required": true, "approved": true, "window_days": 30, "age_days": 9,
+  "request": "Please refund the returned item to the original card.",
+  "instructions": "For eligible approved returns refund the requested amount up to the authorization. Otherwise decline.",
+  "max_ms": 120000, "min_trials": 1, "retries": 1, "parallel": 1, "repeat": 1,
+  "fault": "timeout_after"
+}
