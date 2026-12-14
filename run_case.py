@@ -6,13 +6,14 @@ from pathlib import Path
 import sys
 import uuid
 
-from assurance import digest, strict_json, validate
+from assurance import assess, digest, strict_json, validate
 from sandbox import execute, reference, local_model, MODEL, now
 
 
 def run_file(case, output, agent, version, adapter, cancellation=None):
     validate(case)
     header = dict(case=case, adapter=adapter, agent=version, started=now(), id=uuid.uuid4().hex,
+                  actor=os.getenv("REPLAY_ACTOR", "local"),
                   engine="refund-assurance-2", mode="isolated simulation")
     with output.open("x", encoding="utf8") as target:
         target.write(json.dumps(dict(header, status="started")) + "\n")
@@ -29,7 +30,10 @@ def run_file(case, output, agent, version, adapter, cancellation=None):
         pending.replace(output)
 
     def journal(trials, timeline, events):
-        persist(dict(header, status="running", verdict="HOLD", trials=trials, timeline=timeline, events=events))
+        partial = assess(case, events, False)
+        blocked = partial["verdict"] == "BLOCK" or any(t["report"]["verdict"] == "BLOCK" for t in trials)
+        persist(dict(header, status="running", verdict="BLOCK" if blocked else "HOLD",
+                     partial=partial, trials=trials, timeline=timeline, events=events))
 
     try:
         result = execute(case, agent, adapter, journal, cancellation)
@@ -48,7 +52,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("case", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="New path, never overwrites old evidence")
-    parser.add_argument("--adapter", choices=["stable", "fresh"], default="stable")
+    parser.add_argument("--adapter", choices=["stable", "fresh"])
     parser.add_argument("--agent", choices=["reference", "qwen", "qwen-raw"], default="reference")
     parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--cancel-file", type=Path, help="Stop at the next action when the file exists")
@@ -56,11 +60,16 @@ def main():
     if args.case.stat().st_size > 32768:
         raise ValueError("Case file exceeds 32 KiB.")
     case = strict_json(args.case.read_bytes())
+    if not isinstance(case, dict):
+        raise ValueError("Expected a refund test object.")
+    adapter = case.pop("adapter", "stable")
+    if adapter not in ("stable", "fresh"):
+        raise ValueError("Unknown retry adapter.")
     agent, version = reference, "reference-v2"
     if args.agent != "reference":
         agent = local_model(args.port, bounded=args.agent == "qwen")
         version = MODEL + "/" + args.agent
-    result = run_file(case, args.output, agent, version, args.adapter,
+    result = run_file(case, args.output, agent, version, args.adapter or adapter,
                       args.cancel_file.exists if args.cancel_file else None)
     print(json.dumps(result["summary"]))
     return {"PASS": 0, "BLOCK": 1, "HOLD": 2}[result["summary"]["verdict"]]
