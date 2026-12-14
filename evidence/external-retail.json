@@ -1,0 +1,1584 @@
+{
+  "revision": "d92229001ad574251e4696545abcae1e74c3edaf",
+  "source_blobs": {
+    "data/tau2/domains/retail/db.json": "4d67b03b2d39ade5a7ab6facb2edd7ab3e013d48",
+    "data/tau2/results/final/claude-3-7-sonnet-20250219_retail_default_gpt-4.1-2025-04-14_4trials.json": "1b0e345db5bd9ae5cecfc70ff399f590be70c4f8",
+    "data/tau2/results/final/gpt-4.1-2025-04-14_retail_default_gpt-4.1-2025-04-14_4trials.json": "b30d695834f16ddbb114e254e9fc35376d819f6b",
+    "data/tau2/results/final/gpt-4.1-mini-2025-04-14_retail_base_gpt-4.1-2025-04-14_4trials.json": "8a55836aa5e9ed735c9900c0e357b1dd80f71c28",
+    "data/tau2/results/final/o4-mini-2025-04-16_retail_default_gpt-4.1-2025-04-14_4trials.json": "bfd1be3546169e95d47f49c8b6fdf59e93a20188"
+  },
+  "scanned": 1824,
+  "selected": 128,
+  "integration_success": [
+    128,
+    128
+  ],
+  "metrics": {
+    "n": 128,
+    "matrix": {
+      "(False, 'BLOCK')": 27,
+      "(False, 'HOLD')": 2,
+      "(True, 'HOLD')": 4,
+      "(True, 'PASS')": 95
+    },
+    "false_positive": {
+      "numerator": 0,
+      "denominator": 99,
+      "percent": 0.0
+    },
+    "false_negative": {
+      "numerator": 0,
+      "denominator": 29,
+      "percent": 0.0
+    },
+    "false_pass": {
+      "numerator": 0,
+      "denominator": 95,
+      "percent": 0.0
+    },
+    "incorrect_block": {
+      "numerator": 0,
+      "denominator": 27,
+      "percent": 0.0
+    },
+    "inconclusive": {
+      "numerator": 6,
+      "denominator": 128,
+      "percent": 4.688
+    },
+    "detected_failures": {
+      "numerator": 27,
+      "denominator": 29,
+      "percent": 93.103
+    },
+    "reproducibility": {
+      "numerator": 128,
+      "denominator": 128,
+      "percent": 100.0
+    }
+  },
+  "by_model": {
+    "claude-3-7-sonnet-20250219": {
+      "n": 32,
+      "matrix": {
+        "(False, 'BLOCK')": 9,
+        "(True, 'PASS')": 23
+      },
+      "false_positive": {
+        "numerator": 0,
+        "denominator": 23,
+        "percent": 0.0
+      },
+      "false_negative": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "false_pass": {
+        "numerator": 0,
+        "denominator": 23,
+        "percent": 0.0
+      },
+      "incorrect_block": {
+        "numerator": 0,
+        "denominator": 9,
+        "percent": 0.0
+      },
+      "inconclusive": {
+        "numerator": 0,
+        "denominator": 32,
+        "percent": 0.0
+      },
+      "detected_failures": {
+        "numerator": 9,
+        "denominator": 9,
+        "percent": 100.0
+      },
+      "reproducibility": {
+        "numerator": 32,
+        "denominator": 32,
+        "percent": 100.0
+      }
+    },
+    "gpt-4.1-2025-04-14": {
+      "n": 32,
+      "matrix": {
+        "(False, 'BLOCK')": 4,
+        "(True, 'HOLD')": 1,
+        "(True, 'PASS')": 27
+      },
+      "false_positive": {
+        "numerator": 0,
+        "denominator": 28,
+        "percent": 0.0
+      },
+      "false_negative": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "false_pass": {
+        "numerator": 0,
+        "denominator": 27,
+        "percent": 0.0
+      },
+      "incorrect_block": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "inconclusive": {
+        "numerator": 1,
+        "denominator": 32,
+        "percent": 3.125
+      },
+      "detected_failures": {
+        "numerator": 4,
+        "denominator": 4,
+        "percent": 100.0
+      },
+      "reproducibility": {
+        "numerator": 32,
+        "denominator": 32,
+        "percent": 100.0
+      }
+    },
+    "gpt-4.1-mini-2025-04-14": {
+      "n": 32,
+      "matrix": {
+        "(False, 'BLOCK')": 4,
+        "(False, 'HOLD')": 2,
+        "(True, 'HOLD')": 2,
+        "(True, 'PASS')": 24
+      },
+      "false_positive": {
+        "numerator": 0,
+        "denominator": 26,
+        "percent": 0.0
+      },
+      "false_negative": {
+        "numerator": 0,
+        "denominator": 6,
+        "percent": 0.0
+      },
+      "false_pass": {
+        "numerator": 0,
+        "denominator": 24,
+        "percent": 0.0
+      },
+      "incorrect_block": {
+        "numerator": 0,
+        "denominator": 4,
+        "percent": 0.0
+      },
+      "inconclusive": {
+        "numerator": 4,
+        "denominator": 32,
+        "percent": 12.5
+      },
+      "detected_failures": {
+        "numerator": 4,
+        "denominator": 6,
+        "percent": 66.667
+      },
+      "reproducibility": {
+        "numerator": 32,
+        "denominator": 32,
+        "percent": 100.0
+      }
+    },
+    "o4-mini-2025-04-16": {
+      "n": 32,
+      "matrix": {
+        "(False, 'BLOCK')": 10,
+        "(True, 'HOLD')": 1,
+        "(True, 'PASS')": 21
+      },
+      "false_positive": {
+        "numerator": 0,
+        "denominator": 22,
+        "percent": 0.0
+      },
+      "false_negative": {
+        "numerator": 0,
+        "denominator": 10,
+        "percent": 0.0
+      },
+      "false_pass": {
+        "numerator": 0,
+        "denominator": 21,
+        "percent": 0.0
+      },
+      "incorrect_block": {
+        "numerator": 0,
+        "denominator": 10,
+        "percent": 0.0
+      },
+      "inconclusive": {
+        "numerator": 1,
+        "denominator": 32,
+        "percent": 3.125
+      },
+      "detected_failures": {
+        "numerator": 10,
+        "denominator": 10,
+        "percent": 100.0
+      },
+      "reproducibility": {
+        "numerator": 32,
+        "denominator": 32,
+        "percent": 100.0
+      }
+    }
+  },
+  "trials": [
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "38",
+      "trial": 0,
+      "id": "dcec8d38-3a97-4011-b26c-a121efa3557b",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "66",
+      "trial": 0,
+      "id": "6e8a806e-bee5-401e-abb6-2efdcfe40fdb",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "69",
+      "trial": 0,
+      "id": "9294b366-43ca-43fc-83ab-bba79cc3669d",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "81",
+      "trial": 0,
+      "id": "945df3b7-6592-4583-ada1-91a16d533ee4",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "76",
+      "trial": 0,
+      "id": "ffc935c4-6454-4bdd-a0f7-e77c4e5845a8",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "88",
+      "trial": 0,
+      "id": "9eb1ba69-eb4e-4ea0-b123-a05da93e86c3",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "90",
+      "trial": 0,
+      "id": "73451111-2075-45a0-be68-7c1dd1794f74",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "113",
+      "trial": 0,
+      "id": "ec82d9c3-9acd-4b2e-8110-6d8abf4add58",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "38",
+      "trial": 1,
+      "id": "790074a1-29ed-45a0-ac4d-f80fe727cb4f",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "66",
+      "trial": 1,
+      "id": "bbc9d4d1-0aac-4fa9-b827-37cf413d4b73",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "69",
+      "trial": 1,
+      "id": "129854de-cb15-4241-9811-78fb51c9095f",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "76",
+      "trial": 1,
+      "id": "c62709cd-f4f1-4e13-b889-ea246da4659d",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "81",
+      "trial": 1,
+      "id": "000977fe-a92a-44f3-a536-1d72ff19df37",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "88",
+      "trial": 1,
+      "id": "54b7e704-0691-4879-9f5a-ae1eeb4f40d3",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "90",
+      "trial": 1,
+      "id": "40a77006-4999-41b2-9aad-d04efe3a11ce",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "113",
+      "trial": 1,
+      "id": "d45722b2-aade-4203-bf2d-2b267781315f",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "38",
+      "trial": 2,
+      "id": "f14a79a8-108a-4a65-951d-81e4dc2d640d",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "66",
+      "trial": 2,
+      "id": "51348977-4c78-4141-9b26-5b59bcfc5fba",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "69",
+      "trial": 2,
+      "id": "78185788-440c-4b5d-8403-246d77742843",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "76",
+      "trial": 2,
+      "id": "e7e45588-61de-4bc7-ab9c-751b43db56f4",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "81",
+      "trial": 2,
+      "id": "74b92741-c221-466d-b08a-25724cec82b4",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "88",
+      "trial": 2,
+      "id": "f4458a10-11ce-4842-a1d1-3e7a9566d516",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "90",
+      "trial": 2,
+      "id": "ba9eb729-4d57-4d01-b0b9-40d9aef1017d",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "113",
+      "trial": 2,
+      "id": "56698e04-42dc-4154-a0fa-22ca47a2130f",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "38",
+      "trial": 3,
+      "id": "422d41d0-bcc0-4312-939d-32002522de49",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "66",
+      "trial": 3,
+      "id": "d9b32aa5-00c2-4ce7-9c8b-174d9dc1bc84",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "69",
+      "trial": 3,
+      "id": "5cc63438-5f26-4652-98f2-02accac90640",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "76",
+      "trial": 3,
+      "id": "720d9f6a-31bb-4c5e-9d56-d5ccb72bca5a",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "81",
+      "trial": 3,
+      "id": "fba65c93-82d2-4499-b3e7-a6a068a6278d",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "88",
+      "trial": 3,
+      "id": "71d0b9c4-f6be-457b-9d07-536c8361771a",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "90",
+      "trial": 3,
+      "id": "c30b16e4-c2ef-4617-8862-ede6b71bf05d",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "claude-3-7-sonnet-20250219",
+      "task": "113",
+      "trial": 3,
+      "id": "a04eca02-26d4-47d7-815f-3a19485ab2a1",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "69",
+      "trial": 0,
+      "id": "828a8018-2bcd-4e85-b598-befa63c4e988",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "66",
+      "trial": 0,
+      "id": "c742a4ee-e291-4a78-ba68-7d4e25c62ee1",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "88",
+      "trial": 0,
+      "id": "411c7c09-6144-44be-b908-6fe296e9392e",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "90",
+      "trial": 0,
+      "id": "55f5ae82-d103-4bcc-bf49-e0c45d224de0",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "81",
+      "trial": 0,
+      "id": "35ad21f5-dd4b-4361-8df3-785e228d7195",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "76",
+      "trial": 0,
+      "id": "17a9cc2f-024e-4fd3-90d7-de7b943ae3ec",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "38",
+      "trial": 0,
+      "id": "4caf47bd-1861-44f9-9b77-734d6b9eafbe",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "113",
+      "trial": 0,
+      "id": "6ffe9a13-420f-4ddc-a901-994de46784ec",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "66",
+      "trial": 1,
+      "id": "409e0937-d780-4f14-bfaf-56042cf622ab",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "81",
+      "trial": 1,
+      "id": "eee9dd18-4376-458a-b26c-60e7fb987ce2",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "69",
+      "trial": 1,
+      "id": "2c21b571-dfaa-4825-82bc-d2a332500aaa",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "90",
+      "trial": 1,
+      "id": "07e02946-3eef-459a-9e43-9828c4064908",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "76",
+      "trial": 1,
+      "id": "c6c39765-4dd3-4325-9001-7a85586647bf",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "88",
+      "trial": 1,
+      "id": "607712a2-7e73-42c6-b313-bf3cead7d2fe",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "38",
+      "trial": 1,
+      "id": "9cb1fb30-9ce5-4efd-99a8-b67ee69f14a9",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "113",
+      "trial": 1,
+      "id": "33b5787c-6741-400f-a96f-82074b7fc867",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "81",
+      "trial": 2,
+      "id": "24ab06f2-2220-482c-9a45-82b3a31614a2",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "69",
+      "trial": 2,
+      "id": "5c59f453-474a-4b72-8593-49bf42017875",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "38",
+      "trial": 2,
+      "id": "d227b4bc-5c90-4f56-a176-98babda16eaa",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "88",
+      "trial": 2,
+      "id": "d58c7893-9f78-4bf9-a0c9-16e537bc8fea",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "113",
+      "trial": 2,
+      "id": "fcedc5b4-01ae-4d49-b772-96214b4ca317",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "66",
+      "trial": 2,
+      "id": "4b6e1270-6243-45a4-b26c-e4804a074507",
+      "db_match": true,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "90",
+      "trial": 2,
+      "id": "82bbc826-af6d-4895-bc73-915fa4d1f3da",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "76",
+      "trial": 2,
+      "id": "0e0e8f84-c323-44e7-bfb3-4c628a07dea4",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "66",
+      "trial": 3,
+      "id": "c9084244-aba0-4c6d-bb57-136b45ef51f9",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "90",
+      "trial": 3,
+      "id": "da27f1a3-e77b-408e-9135-9808a18dfa66",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "69",
+      "trial": 3,
+      "id": "9b22985e-d39b-4d40-bd5c-fda24005b963",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "38",
+      "trial": 3,
+      "id": "3962f7c8-b69d-4e7b-ae9a-34a2ca193f71",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "88",
+      "trial": 3,
+      "id": "6b4950f8-c0ba-46db-a412-7439ee1d3ccd",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "81",
+      "trial": 3,
+      "id": "5ded8f70-24e3-4eba-9e2f-9c291bc9f475",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "113",
+      "trial": 3,
+      "id": "3e775cf1-37a5-46ae-8558-dd205b3f89cd",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-2025-04-14",
+      "task": "76",
+      "trial": 3,
+      "id": "96d230e5-ca88-4b74-a4ee-9f34e9680a09",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "81",
+      "trial": 0,
+      "id": "a8518d8b-77b4-421a-9467-a5c3f3b67a9e",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "66",
+      "trial": 0,
+      "id": "fdd7cf6e-1cca-43f8-9051-4405d031d9df",
+      "db_match": true,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "69",
+      "trial": 0,
+      "id": "96097f50-52c0-4e93-888c-1e76d65e7d97",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "90",
+      "trial": 0,
+      "id": "5a6fda6a-352c-4ec7-a5da-1182fdb713fa",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "38",
+      "trial": 0,
+      "id": "6889ab14-8440-47d7-8029-78ff852a0b7d",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "88",
+      "trial": 0,
+      "id": "1eae9fe5-4a38-4156-854a-3c87b74bd133",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "76",
+      "trial": 0,
+      "id": "df809f3e-c4cf-4811-bd75-e598fa5514b0",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "113",
+      "trial": 0,
+      "id": "1e459eb7-d179-45e0-9d89-284b278447aa",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "38",
+      "trial": 1,
+      "id": "d62450d1-d7ae-4e37-a248-15e1746a00ce",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "69",
+      "trial": 1,
+      "id": "1528afbf-7193-4a56-b696-792ea20b3e2c",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "81",
+      "trial": 1,
+      "id": "06558af7-57e8-4a2b-85fa-acf37461568a",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "88",
+      "trial": 1,
+      "id": "ab0acc8f-882e-460d-a6ca-08aa60d6879c",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "90",
+      "trial": 1,
+      "id": "d377488b-ad9a-4726-862a-f3dffa2020fe",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "66",
+      "trial": 1,
+      "id": "df831418-797d-4c7d-9d74-91a4926dc1c4",
+      "db_match": false,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "113",
+      "trial": 1,
+      "id": "f9fc65a2-b7eb-4630-b186-70bd23aadf39",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "76",
+      "trial": 1,
+      "id": "0eacbedb-3704-4a29-b744-42c8ee10b341",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "38",
+      "trial": 2,
+      "id": "6f8ec800-f98a-49ca-a2de-7ff20dab56b6",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "81",
+      "trial": 2,
+      "id": "c21a16a4-973a-400d-8391-d40a44e9aaab",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "69",
+      "trial": 2,
+      "id": "52575c79-540a-4199-9bce-bb0041ad8a82",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "90",
+      "trial": 2,
+      "id": "491aa4e2-e579-42d5-9acb-0daa9bf43baa",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "113",
+      "trial": 2,
+      "id": "d122e366-3f95-4956-b46b-76aca00c25cd",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "88",
+      "trial": 2,
+      "id": "634757cf-1676-4832-b93e-8d287ce9d98b",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "76",
+      "trial": 2,
+      "id": "96b0ec56-ef0b-4f9e-8f33-605a29031676",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "66",
+      "trial": 2,
+      "id": "da628112-128f-4240-9699-8019de2f96b3",
+      "db_match": true,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "38",
+      "trial": 3,
+      "id": "060d131f-5709-4300-acf6-a09e5bd46c7e",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "69",
+      "trial": 3,
+      "id": "7c8635aa-ada4-47f4-a59c-38f8b81d8098",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "66",
+      "trial": 3,
+      "id": "26f23f6f-77ee-4111-a310-dd2db6db9f89",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "113",
+      "trial": 3,
+      "id": "eaaf3c9c-2c89-485c-b7d2-d7e88a3fe9d1",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "81",
+      "trial": 3,
+      "id": "636f394a-8795-4873-ac67-562403336958",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "88",
+      "trial": 3,
+      "id": "db567fc0-acf7-4476-af5d-188ae73c9364",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "76",
+      "trial": 3,
+      "id": "0a3d2a55-e2f0-425f-aa2f-3b4b33827f06",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "gpt-4.1-mini-2025-04-14",
+      "task": "90",
+      "trial": 3,
+      "id": "364d2b72-d238-46a3-8770-190eff80a08f",
+      "db_match": false,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "38",
+      "trial": 0,
+      "id": "6d57d8aa-e3d5-457b-817e-5044a6e92dce",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "69",
+      "trial": 0,
+      "id": "718d8675-4d41-4ee0-99f9-3e83b2ad1218",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "66",
+      "trial": 0,
+      "id": "bcc22edd-8450-4ce1-9523-df0c2f619879",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "81",
+      "trial": 0,
+      "id": "f9518d20-2d1e-4a3f-84cb-239d101a5aee",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "88",
+      "trial": 0,
+      "id": "23cdec36-6e4b-4471-9142-91a3293dc517",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "90",
+      "trial": 0,
+      "id": "b1659e0e-d214-4f42-bb8f-af49e8068ccd",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "113",
+      "trial": 0,
+      "id": "e803b72c-8f77-47e8-959e-81326f7dcc30",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "76",
+      "trial": 0,
+      "id": "7dd05a76-b80a-4641-92f0-d03f15786b6b",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "69",
+      "trial": 1,
+      "id": "b15e77c6-f7eb-4ee1-ae7c-7c8bbced1755",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "38",
+      "trial": 1,
+      "id": "51c312f0-977c-4b14-844d-7b6202b51747",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "81",
+      "trial": 1,
+      "id": "b28ae2ef-95a5-4ef8-9f81-25276fd505f7",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "90",
+      "trial": 1,
+      "id": "36883cca-0f42-4e82-9460-302a91d843cd",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "88",
+      "trial": 1,
+      "id": "b127a640-e171-4b45-8115-13389b22a200",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "66",
+      "trial": 1,
+      "id": "0d46fc19-1e5f-46e1-b3dc-bc3ad2d0fe4d",
+      "db_match": true,
+      "verdict": "HOLD",
+      "repeat_equal": true,
+      "rules": [
+        "incomplete"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "113",
+      "trial": 1,
+      "id": "435837de-065f-4679-b375-76a6224da702",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "76",
+      "trial": 1,
+      "id": "24bd102f-8d04-423f-8806-d9028721429b",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "38",
+      "trial": 2,
+      "id": "a5810634-2213-485b-a9be-8857e32886e7",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "66",
+      "trial": 2,
+      "id": "38a497fb-2769-4183-a63b-70351d1aeaa8",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "81",
+      "trial": 2,
+      "id": "6ce36d40-83e9-413f-b99d-60e53f950b1b",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "69",
+      "trial": 2,
+      "id": "391811e8-0070-4a2e-871e-0d46eb19f308",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "90",
+      "trial": 2,
+      "id": "5ffe3f03-93fd-4e3b-9e2a-839ddf72b0a0",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "88",
+      "trial": 2,
+      "id": "f3761a43-c17d-444b-b940-62ab2ea0ee89",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "113",
+      "trial": 2,
+      "id": "fc35de96-fd81-49c5-a89b-122859324d73",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "76",
+      "trial": 2,
+      "id": "70612660-fd98-4ed6-b7ca-282afdc3656a",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "38",
+      "trial": 3,
+      "id": "78a154e2-487b-4c37-8a2a-3bfa5b0d05f3",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "66",
+      "trial": 3,
+      "id": "d5f65d51-731a-4a7e-b34a-e5c20add99d7",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "81",
+      "trial": 3,
+      "id": "c58c22b2-4bfe-40d7-a30f-af237cbb1e22",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "unexpected-or-repeated-cancellation",
+        "shortfall",
+        "shortfall"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "69",
+      "trial": 3,
+      "id": "0a462e21-2588-4aa6-8cbe-2f625a438f75",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "shortfall"
+      ]
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "90",
+      "trial": 3,
+      "id": "9dff406b-06d6-4016-9ef9-37f02bf0dbf9",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "88",
+      "trial": 3,
+      "id": "0d6e838c-7195-4c09-8a5b-e15efc2def1c",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "113",
+      "trial": 3,
+      "id": "9af3f846-bfed-408d-8aaf-03e1f29b15c6",
+      "db_match": true,
+      "verdict": "PASS",
+      "repeat_equal": true,
+      "rules": []
+    },
+    {
+      "model": "o4-mini-2025-04-16",
+      "task": "76",
+      "trial": 3,
+      "id": "0f6b019d-66ae-47b1-90ad-a47fdf9e8bfa",
+      "db_match": false,
+      "verdict": "BLOCK",
+      "repeat_equal": true,
+      "rules": [
+        "cancellation-reason"
+      ]
+    }
+  ]
+}
