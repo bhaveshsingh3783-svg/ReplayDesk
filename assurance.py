@@ -135,7 +135,7 @@ def assess(case, events, complete, elapsed_ms=None):
 
     if not complete:
         flag("incomplete", "Obtain the final ledger before release.", severity="HOLD")
-    settled = credited = unauthorized = 0
+    settled = delivered = unauthorized = 0
     by_operation = defaultdict(list)
     observed = defaultdict(list)
     other_currencies = defaultdict(int)
@@ -174,6 +174,7 @@ def assess(case, events, complete, elapsed_ms=None):
         if wrong:
             unauthorized += value
         elif not missing:
+            delivered += value
             by_operation[e["operation"]].append((value, rid))
     # When multiple receipts share an operation and differ in size, use the
     # largest as the possible authorized receipt. Report a conservative lower bound.
@@ -193,13 +194,14 @@ def assess(case, events, complete, elapsed_ms=None):
         unauthorized += sum(v for v, _ in accepted[1:])
         accepted = accepted[:1]
     valid = sum(v for v, _ in accepted)
-    if not case["allow_partial"] and 0 < valid < p["balance"] and complete and not any(f["severity"] == "HOLD" for f in findings):
+    if not case["allow_partial"] and 0 < delivered < p["balance"] and complete and not any(f["severity"] == "HOLD" for f in findings):
         flag("partial", "Only a full refund of the remaining balance is permitted.")
         unauthorized += valid
-        # A policy breach does not undo money delivered to the right customer.
     if settled > p["cap"]:
         flag("over-limit", "Net settlement exceeds the effective authorization. Check prior refunds.")
-    credited = min(valid, p["cap"])
+    # A forbidden split or retry still delivers money. Excluding those receipts
+    # from the obligation could suggest paying a fully refunded customer again.
+    credited = min(delivered, p["cap"])
     excess = max(0, valid - p["cap"])
     unauthorized = min(settled, max(unauthorized + excess, settled - p["cap"]))
     uncertain = any(f["severity"] == "HOLD" for f in findings)
