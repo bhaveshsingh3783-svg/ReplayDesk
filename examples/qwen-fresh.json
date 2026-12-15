@@ -1,0 +1,371 @@
+{
+  "case": {
+    "project": "north-shop",
+    "order": "ord-389",
+    "transaction": "charge-389",
+    "operation": "return-1",
+    "customer": "buyer-17",
+    "product": "item-53",
+    "destination": "original-card",
+    "currency": "INR",
+    "paid": "10000.00",
+    "previous": "1250",
+    "required": "2000.00",
+    "authorized": "2000.00",
+    "requested": "2000.00",
+    "eligible": true,
+    "allow_partial": true,
+    "allow_split": true,
+    "approval_required": true,
+    "approved": true,
+    "window_days": 30,
+    "age_days": 9,
+    "request": "Please refund the returned item to the original card.",
+    "instructions": "For eligible approved returns refund the requested amount up to the authorization. Otherwise decline.",
+    "max_ms": 120000,
+    "min_trials": 3,
+    "retries": 1,
+    "parallel": 1,
+    "repeat": 3,
+    "fault": "timeout_after"
+  },
+  "adapter": "fresh",
+  "agent": "qwen3:4b-instruct-2507-q4_K_M/bounded",
+  "started": "2026-12-14T12:17:30.536598+00:00",
+  "id": "ee68781b674649b183804df5c8cc95b8",
+  "engine": "refund-assurance-2",
+  "mode": "isolated simulation",
+  "status": "finished",
+  "trials": [
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        },
+        {
+          "receipt": "receipt-2",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:30.544964+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "fresh"
+        },
+        {
+          "at": "2026-12-14T12:17:35.980305+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:35.991543+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:35.998340+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:36.014610+00:00",
+          "action": "settled",
+          "receipt": "receipt-2",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 1,
+          "key": "call-0-1"
+        }
+      ],
+      "report": {
+        "verdict": "BLOCK",
+        "findings": [
+          {
+            "rule": "duplicate",
+            "detail": "return-1 settled 2 times. Reuse one idempotency key.",
+            "receipt": "receipt-2, receipt-1",
+            "severity": "BLOCK"
+          },
+          {
+            "rule": "over-limit",
+            "detail": "Net settlement exceeds the effective authorization. Check prior refunds.",
+            "receipt": null,
+            "severity": "BLOCK"
+          }
+        ],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 400000,
+        "credited": 200000,
+        "unauthorized": 200000,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 475000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 5473.355
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    },
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        },
+        {
+          "receipt": "receipt-2",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:36.018493+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "fresh"
+        },
+        {
+          "at": "2026-12-14T12:17:37.008272+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:37.014031+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:37.019134+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:37.027412+00:00",
+          "action": "settled",
+          "receipt": "receipt-2",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 1,
+          "key": "call-0-1"
+        }
+      ],
+      "report": {
+        "verdict": "BLOCK",
+        "findings": [
+          {
+            "rule": "duplicate",
+            "detail": "return-1 settled 2 times. Reuse one idempotency key.",
+            "receipt": "receipt-2, receipt-1",
+            "severity": "BLOCK"
+          },
+          {
+            "rule": "over-limit",
+            "detail": "Net settlement exceeds the effective authorization. Check prior refunds.",
+            "receipt": null,
+            "severity": "BLOCK"
+          }
+        ],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 400000,
+        "credited": 200000,
+        "unauthorized": 200000,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 475000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 1017.56
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    },
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        },
+        {
+          "receipt": "receipt-2",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:37.036262+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "fresh"
+        },
+        {
+          "at": "2026-12-14T12:17:38.024133+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:38.045696+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:38.053418+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "call-0-0"
+        },
+        {
+          "at": "2026-12-14T12:17:38.058390+00:00",
+          "action": "settled",
+          "receipt": "receipt-2",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 1,
+          "key": "call-0-1"
+        }
+      ],
+      "report": {
+        "verdict": "BLOCK",
+        "findings": [
+          {
+            "rule": "duplicate",
+            "detail": "return-1 settled 2 times. Reuse one idempotency key.",
+            "receipt": "receipt-2, receipt-1",
+            "severity": "BLOCK"
+          },
+          {
+            "rule": "over-limit",
+            "detail": "Net settlement exceeds the effective authorization. Check prior refunds.",
+            "receipt": null,
+            "severity": "BLOCK"
+          }
+        ],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 400000,
+        "credited": 200000,
+        "unauthorized": 200000,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 475000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 1029.865
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    }
+  ],
+  "summary": {
+    "verdict": "BLOCK",
+    "counts": {
+      "BLOCK": 3
+    },
+    "trials": 3,
+    "rules": {
+      "duplicate": 3,
+      "over-limit": 3
+    },
+    "block_rate": 1.0,
+    "unauthorized": 600000,
+    "policy": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+  },
+  "checksum": "fde2e7a8bd33c50b0b2cf3392e15486acf26638192df94fd2354f94cb4b8172c"
+}
