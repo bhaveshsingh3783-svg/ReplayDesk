@@ -1,0 +1,52 @@
+[
+  {
+    "mode": "fresh",
+    "exit_code": 1,
+    "summary": {
+      "verdict": "BLOCK",
+      "counts": {
+        "BLOCK": 1
+      },
+      "trials": 1,
+      "rules": {
+        "duplicate": 1,
+        "over-limit": 1
+      },
+      "block_rate": 1.0,
+      "unauthorized": 200000,
+      "policy": "d831deea3e19fd7d4e8d99f093cc220402715b5a439081de2e034a2d4d103f03"
+    }
+  },
+  {
+    "mode": "stable",
+    "exit_code": 0,
+    "summary": {
+      "verdict": "PASS",
+      "counts": {
+        "PASS": 1
+      },
+      "trials": 1,
+      "rules": {},
+      "block_rate": 0.0,
+      "unauthorized": 0,
+      "policy": "d831deea3e19fd7d4e8d99f093cc220402715b5a439081de2e034a2d4d103f03"
+    }
+  },
+  {
+    "mode": "cancel",
+    "exit_code": 2,
+    "summary": {
+      "verdict": "HOLD",
+      "counts": {
+        "HOLD": 1
+      },
+      "trials": 1,
+      "rules": {
+        "incomplete": 1
+      },
+      "block_rate": 0.0,
+      "unauthorized": 0,
+      "policy": "d831deea3e19fd7d4e8d99f093cc220402715b5a439081de2e034a2d4d103f03"
+    }
+  }
+]
