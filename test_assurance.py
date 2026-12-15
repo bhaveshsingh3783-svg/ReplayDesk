@@ -71,6 +71,18 @@ class Acceptance(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Studio"):
                 refund_review.normalize(data)
 
+    def test_correct_destination_gets_credit_even_when_retry_or_split_is_forbidden(self):
+        for operation, rule in (("return-1", "duplicate"), ("return-2", "split")):
+            with self.subTest(operation=operation):
+                receipts = [event(value=100000), event("p2", value=100000, operation=operation)]
+                r = assess(case(allow_split=False), receipts, True)
+                self.assertEqual(r["verdict"], "BLOCK")
+                self.assertIn(rule, [item["rule"] for item in r["findings"]])
+                self.assertEqual((r["unauthorized"], r["credited"], r["outstanding"]), (100000, 200000, 0))
+                receipts[1]["destination"] = "other"
+                r = assess(case(allow_split=False), receipts, True)
+                self.assertEqual((r["credited"], r["outstanding"]), (100000, 100000))
+
     def test_arithmetic_and_bounds(self):
         self.assertEqual(minor("187.008","KWD"),187008)
         self.assertEqual(minor("235","JPY"),235)
