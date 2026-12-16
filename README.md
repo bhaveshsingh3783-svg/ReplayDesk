@@ -1,10 +1,20 @@
 # ReplayDesk
 
-ReplayDesk helps engineers investigate refund-agent failures using settlement evidence. Import your adapter's ledger export, inspect duplicate operations and policy violations, compare adapter safeguards in a sandbox, and export the decision. Reviews persist in a private single-team installation. The existing retail-trace auditor and fault-injection lab remain available.
+**15 December update** — Refund Studio now credits payments that reached the correct customer even when a duplicate or prohibited split blocks the release. The new regression also checks misdirected payments.
 
-## Start the refund workspace
+ReplayDesk checks whether a retail agent fulfilled a refund obligation. An agent can say it processed the refund even if the customer received nothing, or a retry paid twice. Refund Studio evaluates receipts against an editable policy, records the result and lets you compare a corrected agent.
 
-Double-click `Start-ReplayDesk.cmd` on Windows, or run `python launch.py` from this folder. Python 3.10 or later is required. Open http://127.0.0.1:8765/workspace and choose **Load a labeled sample**. It displays a duplicate settlement of INR 1,598 against an INR 799 limit. Choose **Test adapter safeguards**, inspect the comparison, and export the evidence.
+## Start Refund Studio
+
+Extract the archive and double-click **Start-ReplayDesk.cmd** on Windows or run **python launch.py** with Python 3.10+. Visit http://127.0.0.1:8765/studio. Choose **Load example**, change the amounts, then select **Run reference test**. Pin the result and switch the retry key to **Reuse the same key** to test the correction.
+
+[Run your agent and define policies](ASSURANCE.md) | [65-second walkthrough](evidence/Refund-Studio.mp4) | [Evidence and limits](evidence/VALIDATION.md) | [Submission status](evidence/SUBMISSION.md)
+
+**Pilot scope** - One private team, synthetic or minimized ledger data, deterministic reference execution, optional local Qwen and externally supplied receipts. No live payment connection. The previous revision passed [hosted checks on the review branch](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/49287428500). Infriqa hosting is pending.
+
+## Legacy refund workspace
+
+Open http://127.0.0.1:8765/workspace and choose **Load a labeled sample** for the previous import workflow. Its legacy checks cover duplicate and capped payments. Use Studio for required amounts and destinations.
 
 For your own executions, choose **Choose refund JSON**. The input contract and integration example are in [PRODUCT-GUIDE.md](PRODUCT-GUIDE.md). The workspace stores normalized ledger fields in `data/replaydesk.db`. Hosted installations require `REPLAY_WORKSPACE_TOKEN` and HTTPS. Local operation and deterministic review need no model API key.
 
@@ -16,7 +26,7 @@ The included synthetic example intentionally exits 1 with BLOCK. PASS exits 0 an
 
 ## Existing public sample lab
 
-The public static lab runs entirely in the browser. The private workspace requires the Python service. The complete refund workspace passed the hosted regression, real-browser and container-staging pipeline on the review branch. [Hosted verification](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48270766497)
+The public static lab runs entirely in the browser. The private workspace requires the Python service. The complete refund workspace passed the hosted regression, real-browser and authenticated container-staging pipeline on main at 9039bc5f41a297ece5b0cc023f477a5cebaea5cf. [Hosted verification](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/48275863198)
 
 
 [Open the live demo](https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html) · [Watch the walkthrough](evidence/ReplayDesk-Walkthrough.mp4) · [Inspect the passing CI run](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/46257456724)

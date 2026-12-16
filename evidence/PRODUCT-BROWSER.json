@@ -1,6 +1,6 @@
 {
-  "recorded_at": "2026-12-09T08:51:11.704Z",
-  "browser": "Edg/158.0.4370.61",
+  "recorded_at": "2026-12-14T12:31:37.621Z",
+  "browser": "Edg/159.0.4402.55",
   "scope": "Real browser, actual local API and temporary SQLite database. Synthetic refund exports.",
   "checks": [
     "missing token",
@@ -17,11 +17,24 @@
     "reload clears token and displayed private data",
     "reconnect restores reviews",
     "no uncaught JavaScript errors",
-    "no page overflow at 375, 768 and 1440 pixels"
+    "no page overflow at 375, 768 and 1440 pixels",
+    "80-character IDs wrap at 375 pixels",
+    "custom 143.27 scenario",
+    "save and archive",
+    "retry BLOCK to stable PASS",
+    "pin comparison",
+    "audit verification",
+    "two Qwen imports",
+    "case round trip",
+    "monitor duplicate and reversal",
+    "private panel cleared"
   ],
   "screenshots": [
     "WORKSPACE-1440.png",
     "WORKSPACE-768.png",
-    "WORKSPACE-375.png"
+    "WORKSPACE-375.png",
+    "WORKSPACE-STUDIO-1440.png",
+    "WORKSPACE-STUDIO-768.png",
+    "WORKSPACE-STUDIO-375.png"
   ]
 }

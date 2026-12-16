@@ -1,0 +1,116 @@
+{
+  "columns": [
+    "db mismatch",
+    "db match"
+  ],
+  "counts": {
+    "PASS": [
+      0,
+      433
+    ],
+    "HOLD": [
+      44,
+      33
+    ],
+    "BLOCK": [
+      51,
+      15
+    ],
+    "SKIP": [
+      342,
+      906
+    ]
+  },
+  "disagreements": [
+    {
+      "id": "735d105f-4341-4db7-84fa-576e77c34917",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "90e61c4a-b3be-4d69-9047-984fc60fe251",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "58187ced-4915-445e-b32a-97115d117c0a",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "db91946d-506f-4f07-b95f-a3de31ba6108",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "928d6a32-be59-4706-8867-5e56a167b3a0",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "14e2cfb7-45e5-4832-81bd-ad02c4957fd3",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "42dc2c6f-56e2-406f-a509-e32862131949",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "c5425efd-f4f2-41ee-ba92-313ba50c8e9c",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "8b012662-8431-4bdb-bb68-d6699ac60345",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "0186a472-9735-45fe-add1-a89ef3d7adf3",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "472e45d1-1f97-422a-b73c-4d10fac94e2b",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "d1fd566a-7310-48bd-8215-80b1bcb99992",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "d38f0296-e6ca-4c01-a3ed-bbd6d53dc236",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "320aa32c-914a-419c-8aeb-d691d4f72292",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    },
+    {
+      "id": "48637603-4bc6-4e9e-bb36-a504342d7712",
+      "task": "58",
+      "decision": "BLOCK",
+      "reason": "The store accepted a different replacement item."
+    }
+  ]
+}

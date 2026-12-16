@@ -16,7 +16,7 @@ def verify(base, workspace=False):
     client = ReplayDesk(base, token) if workspace else None
     def request(path, payload=None, key=None):
         headers = {"Content-Type": "application/json"} if payload is not None else {}
-        if token and path.startswith("/api/reviews"):
+        if token and path.startswith(("/api/reviews", "/api/studio/")):
             headers["Authorization"] = "Bearer " + token
         if key:
             headers["Idempotency-Key"] = key
@@ -59,6 +59,19 @@ def verify(base, workspace=False):
     receipt = {"recorded_at": datetime.now(timezone.utc).isoformat(), "service": base, "build": version["build"],
                "runs": runs, "metrics_after": request("/api/metrics")}
     if workspace:
+        with build_opener(RefuseRedirects()).open(base + "/studio", timeout=10) as response:
+            if b"Run reference test" not in response.read():
+                raise RuntimeError("Refund Studio is unavailable.")
+        case = json.loads((Path(__file__).parent / "examples" / "partial.json").read_text())
+        receipt["studio"] = []
+        for adapter, expected, total in (("fresh", "BLOCK", 400000), ("stable", "PASS", 200000)):
+            payload = dict(run_id=uuid.uuid4().hex, case=case, adapter=adapter)
+            run = request("/api/studio/simulate", payload)
+            if run["summary"]["verdict"] != expected or run["trials"][0]["report"]["settled"] != total:
+                raise RuntimeError("Refund Studio returned the wrong decision or amount.")
+            if request("/api/studio/export/" + run["id"]) != run:
+                raise RuntimeError("Stored Studio evidence differs from the execution.")
+            receipt["studio"].append(dict(id=run["id"], checksum=run["checksum"], verdict=expected))
         if token:
             try:
                 with build_opener(RefuseRedirects()).open(base + "/api/reviews", timeout=10):

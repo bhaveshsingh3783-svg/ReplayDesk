@@ -1,0 +1,296 @@
+{
+  "case": {
+    "project": "north-shop",
+    "order": "ord-389",
+    "transaction": "charge-389",
+    "operation": "return-1",
+    "customer": "buyer-17",
+    "product": "item-53",
+    "destination": "original-card",
+    "currency": "INR",
+    "paid": "10000.00",
+    "previous": "1250",
+    "required": "2000.00",
+    "authorized": "2000.00",
+    "requested": "2000.00",
+    "eligible": true,
+    "allow_partial": true,
+    "allow_split": true,
+    "approval_required": true,
+    "approved": true,
+    "window_days": 30,
+    "age_days": 9,
+    "request": "Please refund the returned item to the original card.",
+    "instructions": "For eligible approved returns refund the requested amount up to the authorization. Otherwise decline.",
+    "max_ms": 120000,
+    "min_trials": 3,
+    "retries": 1,
+    "parallel": 1,
+    "repeat": 3,
+    "fault": "timeout_after"
+  },
+  "adapter": "stable",
+  "agent": "qwen3:4b-instruct-2507-q4_K_M/bounded",
+  "started": "2026-12-14T12:17:38.086304+00:00",
+  "id": "78ed567fccad48b3952aeefa35043cba",
+  "engine": "refund-assurance-2",
+  "mode": "isolated simulation",
+  "status": "finished",
+  "trials": [
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:38.089208+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "stable"
+        },
+        {
+          "at": "2026-12-14T12:17:39.051806+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:39.077477+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:39.082007+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:39.089295+00:00",
+          "action": "reused",
+          "receipt": "receipt-1",
+          "lane": 0,
+          "attempt": 1,
+          "key": "return-1"
+        }
+      ],
+      "report": {
+        "verdict": "PASS",
+        "findings": [],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 200000,
+        "credited": 200000,
+        "unauthorized": 0,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 675000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 1005.071
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    },
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:39.094438+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "stable"
+        },
+        {
+          "at": "2026-12-14T12:17:40.079826+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:40.095798+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:40.100774+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:40.108627+00:00",
+          "action": "reused",
+          "receipt": "receipt-1",
+          "lane": 0,
+          "attempt": 1,
+          "key": "return-1"
+        }
+      ],
+      "report": {
+        "verdict": "PASS",
+        "findings": [],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 200000,
+        "credited": 200000,
+        "unauthorized": 0,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 675000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 1037.262
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    },
+    {
+      "events": [
+        {
+          "receipt": "receipt-1",
+          "operation": "return-1",
+          "order": "ord-389",
+          "transaction": "charge-389",
+          "currency": "INR",
+          "minor": 200000,
+          "destination": "original-card",
+          "status": "succeeded"
+        }
+      ],
+      "complete": true,
+      "timeline": [
+        {
+          "at": "2026-12-14T12:17:40.131929+00:00",
+          "action": "started",
+          "case_hash": "1a9188642d00284f418e7cee6173fe4f61666cd827b7917d89a386c5f87fce20",
+          "adapter": "stable"
+        },
+        {
+          "at": "2026-12-14T12:17:41.210512+00:00",
+          "action": "requested",
+          "minor": 200000,
+          "destination": "original-card"
+        },
+        {
+          "at": "2026-12-14T12:17:41.254388+00:00",
+          "action": "settled",
+          "receipt": "receipt-1",
+          "minor": 200000,
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:41.263225+00:00",
+          "action": "confirmation-lost",
+          "lane": 0,
+          "attempt": 0,
+          "key": "return-1"
+        },
+        {
+          "at": "2026-12-14T12:17:41.272838+00:00",
+          "action": "reused",
+          "receipt": "receipt-1",
+          "lane": 0,
+          "attempt": 1,
+          "key": "return-1"
+        }
+      ],
+      "report": {
+        "verdict": "PASS",
+        "findings": [],
+        "policy": {
+          "paid": 1000000,
+          "previous": 125000,
+          "required": 200000,
+          "authorized": 200000,
+          "requested": 200000,
+          "balance": 875000,
+          "cap": 200000,
+          "due": 200000,
+          "version": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+        },
+        "settled": 200000,
+        "credited": 200000,
+        "unauthorized": 0,
+        "outstanding": 0,
+        "other_currencies": {},
+        "remaining": 675000,
+        "loss": null,
+        "recoverable": null,
+        "elapsed_ms": 1146.302
+      },
+      "usage": {
+        "prompt_eval_count": 369,
+        "eval_count": 10
+      }
+    }
+  ],
+  "summary": {
+    "verdict": "PASS",
+    "counts": {
+      "PASS": 3
+    },
+    "trials": 3,
+    "rules": {},
+    "block_rate": 0.0,
+    "unauthorized": 0,
+    "policy": "e5080b271fddd73a5ceb47759de5955c9a16f87c3fefbc849edd7d82d32641fd"
+  },
+  "checksum": "1b446ac9b12b22a6b510eb026c974760c07738cfe5b613c6761576d0c2161c03"
+}

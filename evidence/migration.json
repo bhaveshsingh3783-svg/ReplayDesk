@@ -1,0 +1,9 @@
+{
+  "baseline": "cec1939",
+  "sample": "examples/refund-run.json",
+  "restored_review": "f51207d6064359324c25d321881d9f5c5cd19980fa9e033d15de83f3c0e770a0",
+  "original_review_count": 1,
+  "upgraded_twice": true,
+  "legacy_reopened_backup": true,
+  "all_columns_equal": true
+}

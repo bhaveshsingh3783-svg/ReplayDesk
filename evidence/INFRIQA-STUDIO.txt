@@ -8,3 +8,27 @@ Architecture contains Python backend and SQLite database, two components and one
 Inferred environment fields OPENAI_API_KEY, REPLAY_OPERATOR_TOKEN, REPLAY_MODEL, REPLAY_DAILY_MODEL_PAIRS
 Source https://infriqa.ai/studio?view=assessment&ship=1
 This is a transcription of observed status fields. The application permits deterministic operation without those model settings.
+
+Fresh-session recovery after connecting GitHub on December 9
+Session 9002da1f-c346-4841-97d4-0c1f8589bb43
+One authorized repository available in picker, ReplayDesk selected
+Existing app ReplayDesk-315309a8 bound successfully
+Preview initial runtime frontend_web, root web, command npm run dev
+Preview final status READY, progress 100 percent, phase DONE, framework overview, root .infriqa_overview
+Actual preview https://p-9002da1f-c346-4841-97d4-0c1f8589bb43.infriqa.ai/
+Page title ReplayDesk - Preview (degraded)
+Page reports no runnable unit, repository layout (empty), and no README
+Session log correlation pvw_replaydesk_1796810458
+2026-12-09T10:00:58Z Docker engine is reachable
+2026-12-09T10:00:58Z Using local repository cache for https://github.com/bhaveshsingh3783-svg/ReplayDesk
+2026-12-09T10:00:58Z Reusing the cloned repository for the next strategy
+2026-12-09T10:01:03Z Preview ready (degraded: live runtime could not start)
+Source checkout/cache investigation requested in support ticket tkt-30cfe886a484
+Configuration now labels model API key OPTIONAL and REPLAY_OPERATOR_TOKEN REQUIRED
+The private refund workspace needs its separate REPLAY_WORKSPACE_TOKEN and persistent /data
+
+December 15 follow-up
+Application ReplayDesk-315309a8 showed Health Not connected, Last deploy No deploy yet and Production endpoint PENDING.
+Configuration marked Replay Operator Token required and Model API key optional.
+After loading, Studio showed 5/5 checks, Readiness 45%, Repo scanned, Code pending, no graph and pending environment.
+The separate preview URL returned a blank browser view with no application controls.

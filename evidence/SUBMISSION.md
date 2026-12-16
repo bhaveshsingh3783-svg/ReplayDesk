@@ -1,27 +1,24 @@
-# ReplayDesk submission material
+# ReplayDesk | Submission draft | 15 December 2026
+
+**15 December update** — Refund Studio now credits payments that reached the correct customer even when a duplicate or prohibited split blocks the release. The new regression also checks misdirected payments.
 
 ## Problem and solution
 
-A retail support agent can produce a reassuring reply while changing the wrong product or paying a refund twice. ReplayDesk gives engineers a release decision grounded in recorded store acknowledgements and simulated refund receipts.
+A support agent can promise the right refund and still send the wrong amount. ReplayDesk lets retail engineers define what the customer is owed, run an agent against an isolated payment adapter and check actual simulated receipts. It shows how a lost confirmation leads to a duplicate, how much exposure that creates and whether a fresh run of the corrected adapter satisfies the same policy. A read-only inbox reconciles later evidence and preserves earlier decisions.
 
-The private refund workspace accepts an engineer's reconciled ledger JSON, persists authenticated reviews, identifies duplicate logical refunds and policy violations, and exports original and sandbox evidence. Its Python client and CLI can gate a release. The sandbox applies deterministic adapter safeguards to recorded settlements. A fresh run of the actual corrected adapter remains necessary.
+## What judges can reproduce
 
-The browser imports tau2 retail traces and compares the expected order, payment method and original-to-replacement item pairing against acknowledged changes. The Python service runs isolated reference and candidate refund trials under delayed confirmations, policy violations, declined payments and outages. Reports show PASS, BLOCK or HOLD with human-readable outcomes and technical evidence. A shared recorded-trace checker also runs in CI.
+- **Design** - Open the [data-flow diagram and deployment guide](../ASSURANCE.md). One Python service and an append-only SQLite history keep the operating footprint small. The agent chooses an action and financial evaluation is deterministic.
+- **Build** - Start Refund Studio, change the amount to INR 143.27 and test both retry strategies. Inspect the two trial exports for Sierra task 66. Import the bounded Qwen captures to compare fresh and reused keys. See the [local captioned walkthrough](Refund-Studio.mp4).
+- **Operate** - Review [the independent trial results](external-retail.json), [four-client import and restore evidence](retail-http.json), [health and latency](QUALITY-HTTP.json), [browser checks](PRODUCT-BROWSER.json) and [historical queue optimization](queue-benchmark.json). In the read-only inbox a second receipt triggers a duplicate warning and a later reversal clears that incident. None of these records proves a production loss.
+- **Source** - [Current repository](https://github.com/bhaveshsingh3783-svg/ReplayDesk) · [Earlier review commit](https://github.com/bhaveshsingh3783-svg/ReplayDesk/tree/e4559357254708a856167068a7c1a1a0cdc215eb) and [passing hosted release checks](https://github.com/bhaveshsingh3783-svg/ReplayDesk/actions/runs/49287428500). The earlier hosted check predates the balance correction. This revision adds the local video, screenshots, projected examples, additional validation utilities and current documentation. The [older browser demo](https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html) covers the legacy lab.
 
-## Evidence inventory
+## Outstanding submission requirements
 
-- Public repository is https://github.com/bhaveshsingh3783-svg/ReplayDesk. December 9 source corrections were published on refund-workspace-verified and passed hosted CI.
-- Public browser application is https://bhaveshsingh3783-svg.github.io/ReplayDesk/START-HERE.html. The existing hosted refund correction and ten-trial batch were exercised on December 9.
-- Architecture is in architecture.svg and the repository README. Infriqa Studio inferred a Python service and SQLite database. Review alignment and persistent storage before production.
-- QUALITY-BASELINE.json, PRODUCT-TESTS.txt, PRODUCT-BROWSER.json, PRODUCT-REVIEW.md and QUALITY-HTTP.json document this review. Existing queue-benchmark.json records a local indexed-query comparison. It is a historical local measurement.
-- ReplayDesk-Walkthrough.mp4 is the existing short walkthrough. A final Design → Build → Operate recording with the actual Infriqa deployment remains to be made.
+The separate December 8 milestone has passed. The current Studio session showed a ready Preview indicator, an empty graph and pending environment configuration. The actual preview yielded no usable interface. The application page showed no deployment, connected health or production endpoint. An earlier automatic approval review rejected Start deploy (Free) due to the degraded preview. Tickets tkt-0c9a3a71a87a and tkt-30cfe886a484 were previously submitted. Confirm continued eligibility with the organizers.
 
-## Final recording sequence
-
-Explain the refund-agent release problem. Import a refund export, inspect its duplicate operation and receipt timeline, compare adapter safeguards, and export both results. Identify the sample as synthetic and explain the required provider reconciliation. Reopen the review after a restart. Open the published exchange and identify the wrong keyboard. Audit the full batch and inspect a passing trial and a held trial. Run the refund error and correction using the same amount. Show the saved report after a service restart. Show the Infriqa architecture, deployment identity, endpoint and health metrics. Identify fixture execution and recorded model evidence explicitly. Close with the verified operational result and outstanding limitations.
+The captioned video is a walkthrough of local application screens. The cloud recording still needs to show the actual Infriqa architecture, verified checkout and build SHA, successful Preview, live or recorded deployment, health and a retained review after restart. Hide all secrets. Add an accessible video link, current architecture and deployment evidence to the Unstop portal. There is no confirmed submission receipt.
 
 ## Submission validation
 
 The current official Unstop description lists December 20, 2026 at 11:59 PM IST for final submission and weights Design 25 percent, Build 30 percent, Operate 30 percent, value 10 percent and demo 5 percent. It requires the overview, diagram, working build, deployment URL or recorded deployment demonstration, operational evidence, public repository and walkthrough. The separate organizer email required architecture, Preview and deployment by December 8. Continued eligibility needs organizer confirmation after that milestone. [Official listing](https://unstop.com/hackathons/infriqa-design-build-operate-challenge-infriqa-1829467/amp)
-
-The current Infriqa application shows Not deployed. Current platform Preview success, persistent Infriqa hosting, final walkthrough and Unstop receipt remain unverified. The reviewed source passed hosted browser and container checks in GitHub run 48270766497. This file prepares the submission content. Submission has not been completed.

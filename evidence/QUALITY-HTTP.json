@@ -1,24 +1,24 @@
 {
-  "recorded_at": "2026-12-09T09:50:27.052100+00:00",
-  "service": "http://127.0.0.1:63559",
+  "recorded_at": "2026-12-14T12:31:42.317164+00:00",
+  "service": "http://127.0.0.1:49232",
   "build": "quality-review-local",
   "runs": [
     {
       "candidate": "retry",
-      "run_id": "b1098f6cc4314a50a2bed44ae359dea2",
+      "run_id": "2e4c583b94014f4e9b60315cbc94c8db",
       "verdict": "BLOCK",
       "settled_paise": 159800,
       "attempt": 1,
-      "elapsed_seconds": 0.149,
+      "elapsed_seconds": 0.19,
       "reopened_after_process_restart": true
     },
     {
       "candidate": "fixed",
-      "run_id": "49a7e89f21a549e5a469d7eff49893e3",
+      "run_id": "428251b3018a495797be06f22ad45022",
       "verdict": "PASS",
       "settled_paise": 79900,
       "attempt": 1,
-      "elapsed_seconds": 0.109,
+      "elapsed_seconds": 0.178,
       "reopened_after_process_restart": true
     }
   ],
@@ -31,6 +31,79 @@
       "PASS": 1
     },
     "oldest_queue_seconds": 0
+  },
+  "studio": [
+    {
+      "id": "816a8f80542e4d348fe5a7994eb1dacb",
+      "checksum": "7ee24a5a30cded36ee4514e5669dedc6ea781de4c67cf5f89e7f1c7c1cfb8120",
+      "verdict": "BLOCK",
+      "survived_restart": true
+    },
+    {
+      "id": "ee68781b674649b183804df5c8cc95b8",
+      "checksum": "4aa27f4432f54d1a967912dd7c9f5001e970c2c9d6f40f4196a114643942d274",
+      "verdict": "BLOCK",
+      "survived_restart": true
+    },
+    {
+      "id": "78ed567fccad48b3952aeefa35043cba",
+      "checksum": "479e2f8721437e272e0aaa20aa8c80ef7299ef6c0493eaf9e64221b819a6e7df",
+      "verdict": "PASS",
+      "survived_restart": true
+    },
+    {
+      "id": "539ad7bbd56e434f99e0f0f1d7f29eab",
+      "checksum": "031a36ed281a9312eed4a2ec287fc7d0872e1f98948bafa46b85a0253f32d492",
+      "verdict": "PASS",
+      "survived_restart": true
+    }
+  ],
+  "studio_local_ms": {
+    "samples": [
+      9.46,
+      60.183,
+      41.665,
+      44.13,
+      78.008,
+      67.836,
+      58.807,
+      61.647,
+      70.441,
+      40.214,
+      40.47,
+      61.887,
+      60.733,
+      35.273,
+      68.938,
+      74.034,
+      12.689,
+      19.7,
+      47.933,
+      74.269,
+      78.105,
+      47.925,
+      64.215,
+      69.799,
+      61.995,
+      35.324,
+      70.762,
+      74.887,
+      61.229,
+      35.409,
+      59.004,
+      64.018,
+      61.02,
+      85.11,
+      59.502,
+      34.973,
+      60.207,
+      67.96,
+      35.196,
+      63.358
+    ],
+    "median": 60.8765,
+    "p95": 78.008,
+    "scope": "40 sequential reference trials over HTTP"
   },
   "imported_ledger": {
     "review": {
@@ -143,13 +216,13 @@
     "findings_per_report": 14999,
     "request_bytes": 592972,
     "http_latency_ms": [
-      172.577,
-      174.604,
-      179.32,
-      178.746,
-      178.426
+      273.009,
+      329.758,
+      382.653,
+      266.616,
+      353.641
     ],
-    "median_ms": 178.426,
+    "median_ms": 329.758,
     "scope": "Five sequential local imports at maximum event count. Synthetic worst-case findings. No production throughput claim."
   },
   "security": [
@@ -185,13 +258,15 @@
     "published-cases.js": "a9f1a7f576a379ce72294e1b7a3382777508dd2327c44f2aae71740e72600d23",
     "case-desk.js": "6b023c0b2f8c4ae2f1dfafa23165014a579fb3efe60c9f0504282307a5c31172",
     "workspace.js": "0a8c687322701294b1473ddd0f9c99423b548bd2765454d6d44870ccbd686ee3",
-    "workspace.css": "c539b8f560e03498668f87257656bccd9cf319da6d4e369dbd859a4c1d56622b"
+    "workspace.css": "c539b8f560e03498668f87257656bccd9cf319da6d4e369dbd859a4c1d56622b",
+    "studio.js": "b965f0a9df3915d46574b67ce2457a2a1b71426d189115d1a636b966bcfcfe90",
+    "studio.css": "f1b3cf37edea1be508dc3adb3b267a83503cc75bf8b7d26de8999829c3464205"
   },
   "concurrent_retries": {
     "requests": 16,
     "unique_jobs": 1,
-    "median_ms": 29.005,
-    "max_ms": 189.521
+    "median_ms": 24.766,
+    "max_ms": 89.765
   },
   "scope": "Local HTTP process with temporary SQLite database. Fixture mode. No model calls.",
   "server": "stdlib development server",
